@@ -1,0 +1,475 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0131FCFF9FBAF941C58E58B3 /* Astronomy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DC248B9120E4442E972D84A /* Astronomy.swift */; };
+		0487143A341F6463556785FA /* StarField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C77274B80E3453FF25BB943 /* StarField.swift */; };
+		1D0964C69CB3CC09525F2667 /* AppShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EEFC7A630A0E024EFE3D137 /* AppShared.swift */; };
+		1EE250C61D11CB14D75A6D04 /* MoonStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100E211DD26F351E267A220B /* MoonStore.swift */; };
+		247E2D32CC9156D366E7D09A /* lroc_color.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 19155DB7CC4EBB23FB5183A8 /* lroc_color.jpg */; };
+		2CB2BF07535DDADA275379A8 /* DatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C518E420C8B604562CB81F9 /* DatesView.swift */; };
+		30B58C6D8CCCE8707993859B /* Poems.swift in Sources */ = {isa = PBXBuildFile; fileRef = C01124369039E172269BAB05 /* Poems.swift */; };
+		5CDFB5716930D6E35A1B9D9A /* MoonRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 562FDCAE66F2CBCDB5FEA5F6 /* MoonRenderer.swift */; };
+		5E69E6759DFD80EBE782775B /* ShareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 395E3D51DDB703155E26C5E9 /* ShareView.swift */; };
+		6C7CED185FE1B47B09C38C52 /* MoonSceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3446C442C164304044CF45 /* MoonSceneView.swift */; };
+		9484EEF967994524EB9CF4F3 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 494318F517CF5F96212BACF3 /* RootView.swift */; };
+		97368DED8982893F1CAF104C /* LiquidGlass.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEF7F1E0CF894D2EEFC8961F /* LiquidGlass.swift */; };
+		99DF76384F5102569845A932 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 50F1F219117C663A0671D992 /* Assets.xcassets */; };
+		9EBC1A5D1661A9BA0602F2A1 /* MoonSphere.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD2CCB71CE3DBD8E6945C3EF /* MoonSphere.swift */; };
+		A57CC8A3E33C5824F4DE49B1 /* Shaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = A8CDEF05EABBC61BC5CFBDE1 /* Shaders.metal */; };
+		AF89695CB36EF5348A3826DF /* MoonPhaseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C33056AF3206BE97F6F617 /* MoonPhaseApp.swift */; };
+		B5C2D76787E84A31D157CE72 /* PosterComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DE2CD570A7F139F291F6B7E /* PosterComposer.swift */; };
+		BE05A6BF0793531E5AC9A9C8 /* ldem_bump.png in Resources */ = {isa = PBXBuildFile; fileRef = CEDAE84C57B7B03B5B9D3E36 /* ldem_bump.png */; };
+		C9F0AB2FD81529C6F9ECFA0B /* poems.json in Resources */ = {isa = PBXBuildFile; fileRef = C4EACA1953B7093EFF697DDC /* poems.json */; };
+		D10C7D843F893424A4743764 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 646E395DCCC8677BA48C9A30 /* Theme.swift */; };
+		D50498050B868DB2A47905DC /* ATTRIBUTION.txt in Resources */ = {isa = PBXBuildFile; fileRef = 4D1D51BA083B2EF3B281BDC4 /* ATTRIBUTION.txt */; };
+		E4BE423EBCEDA9A6B7F1C9CA /* ObserveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 509E9EB7ECB9FED84184044E /* ObserveView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		100E211DD26F351E267A220B /* MoonStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MoonStore.swift; sourceTree = "<group>"; };
+		19155DB7CC4EBB23FB5183A8 /* lroc_color.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = lroc_color.jpg; sourceTree = "<group>"; };
+		1DC248B9120E4442E972D84A /* Astronomy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Astronomy.swift; sourceTree = "<group>"; };
+		395E3D51DDB703155E26C5E9 /* ShareView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareView.swift; sourceTree = "<group>"; };
+		3DE2CD570A7F139F291F6B7E /* PosterComposer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PosterComposer.swift; sourceTree = "<group>"; };
+		494318F517CF5F96212BACF3 /* RootView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		4D1D51BA083B2EF3B281BDC4 /* ATTRIBUTION.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = ATTRIBUTION.txt; sourceTree = "<group>"; };
+		509E9EB7ECB9FED84184044E /* ObserveView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ObserveView.swift; sourceTree = "<group>"; };
+		50F1F219117C663A0671D992 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		562FDCAE66F2CBCDB5FEA5F6 /* MoonRenderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MoonRenderer.swift; sourceTree = "<group>"; };
+		646E395DCCC8677BA48C9A30 /* Theme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		6C518E420C8B604562CB81F9 /* DatesView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DatesView.swift; sourceTree = "<group>"; };
+		7490A032743928475F9C1A0B /* MoonPhase.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MoonPhase.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8EEFC7A630A0E024EFE3D137 /* AppShared.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppShared.swift; sourceTree = "<group>"; };
+		9C77274B80E3453FF25BB943 /* StarField.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StarField.swift; sourceTree = "<group>"; };
+		A8CDEF05EABBC61BC5CFBDE1 /* Shaders.metal */ = {isa = PBXFileReference; includeInIndex = 1; path = Shaders.metal; sourceTree = "<group>"; };
+		B6565795C00FE9BBCCB06289 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		BD2CCB71CE3DBD8E6945C3EF /* MoonSphere.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MoonSphere.swift; sourceTree = "<group>"; };
+		C01124369039E172269BAB05 /* Poems.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Poems.swift; sourceTree = "<group>"; };
+		C4EACA1953B7093EFF697DDC /* poems.json */ = {isa = PBXFileReference; includeInIndex = 1; path = poems.json; sourceTree = "<group>"; };
+		CEDAE84C57B7B03B5B9D3E36 /* ldem_bump.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = ldem_bump.png; sourceTree = "<group>"; };
+		D7C33056AF3206BE97F6F617 /* MoonPhaseApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MoonPhaseApp.swift; sourceTree = "<group>"; };
+		EC3446C442C164304044CF45 /* MoonSceneView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MoonSceneView.swift; sourceTree = "<group>"; };
+		FEF7F1E0CF894D2EEFC8961F /* LiquidGlass.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiquidGlass.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4EB55EC1AD971C5F87765B10 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		03DA080A0C8C9B371340EC14 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7490A032743928475F9C1A0B /* MoonPhase.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1EDEB987ECE7B9895AE86D3A /* MoonPhase */ = {
+			isa = PBXGroup;
+			children = (
+				D6E0BA02DF947F39FA4802DB /* Astronomy */,
+				67507F3D7A7AEAA2CCCF2284 /* Renderer */,
+				C61C39391CA212EBA33BD47E /* UI */,
+				CCAD0280B7A5BCF9C406B5EA /* Resources */,
+				D7C33056AF3206BE97F6F617 /* MoonPhaseApp.swift */,
+				50F1F219117C663A0671D992 /* Assets.xcassets */,
+			);
+			name = MoonPhase;
+			path = MoonPhase;
+			sourceTree = "<group>";
+		};
+		67507F3D7A7AEAA2CCCF2284 /* Renderer */ = {
+			isa = PBXGroup;
+			children = (
+				562FDCAE66F2CBCDB5FEA5F6 /* MoonRenderer.swift */,
+				BD2CCB71CE3DBD8E6945C3EF /* MoonSphere.swift */,
+				9C77274B80E3453FF25BB943 /* StarField.swift */,
+				A8CDEF05EABBC61BC5CFBDE1 /* Shaders.metal */,
+			);
+			name = Renderer;
+			path = Renderer;
+			sourceTree = "<group>";
+		};
+		C61C39391CA212EBA33BD47E /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				8EEFC7A630A0E024EFE3D137 /* AppShared.swift */,
+				FEF7F1E0CF894D2EEFC8961F /* LiquidGlass.swift */,
+				100E211DD26F351E267A220B /* MoonStore.swift */,
+				EC3446C442C164304044CF45 /* MoonSceneView.swift */,
+				494318F517CF5F96212BACF3 /* RootView.swift */,
+				509E9EB7ECB9FED84184044E /* ObserveView.swift */,
+				6C518E420C8B604562CB81F9 /* DatesView.swift */,
+				395E3D51DDB703155E26C5E9 /* ShareView.swift */,
+				3DE2CD570A7F139F291F6B7E /* PosterComposer.swift */,
+				646E395DCCC8677BA48C9A30 /* Theme.swift */,
+			);
+			name = UI;
+			path = UI;
+			sourceTree = "<group>";
+		};
+		CCAD0280B7A5BCF9C406B5EA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C4EACA1953B7093EFF697DDC /* poems.json */,
+				19155DB7CC4EBB23FB5183A8 /* lroc_color.jpg */,
+				CEDAE84C57B7B03B5B9D3E36 /* ldem_bump.png */,
+				4D1D51BA083B2EF3B281BDC4 /* ATTRIBUTION.txt */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		D6E0BA02DF947F39FA4802DB /* Astronomy */ = {
+			isa = PBXGroup;
+			children = (
+				1DC248B9120E4442E972D84A /* Astronomy.swift */,
+				C01124369039E172269BAB05 /* Poems.swift */,
+			);
+			name = Astronomy;
+			path = Astronomy;
+			sourceTree = "<group>";
+		};
+		D716407B4FABBA1BA29EADBE /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				B6565795C00FE9BBCCB06289 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		DAA09442DE8AB7E2192BE47E = {
+			isa = PBXGroup;
+			children = (
+				03DA080A0C8C9B371340EC14 /* Products */,
+				F2CD1B34BC572A4AA0802D54 /* Frameworks */,
+				1EDEB987ECE7B9895AE86D3A /* MoonPhase */,
+			);
+			sourceTree = "<group>";
+		};
+		F2CD1B34BC572A4AA0802D54 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D716407B4FABBA1BA29EADBE /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		763F5182124091BEF5F6F6B8 /* MoonPhase */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 535ECB19ADFE034833488F2E /* Build configuration list for PBXNativeTarget "MoonPhase" */;
+			buildPhases = (
+				307C137116AA00B30C48C3D7 /* Sources */,
+				4EB55EC1AD971C5F87765B10 /* Frameworks */,
+				F4B76CA7AD2BA7CA1CA79DCD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MoonPhase;
+			productName = MoonPhase;
+			productReference = 7490A032743928475F9C1A0B /* MoonPhase.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		962178F14D885B3FDDD43C2A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 847632941260AFCBB19D24AE /* Build configuration list for PBXProject "MoonPhase" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = DAA09442DE8AB7E2192BE47E;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 03DA080A0C8C9B371340EC14 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				763F5182124091BEF5F6F6B8 /* MoonPhase */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F4B76CA7AD2BA7CA1CA79DCD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				99DF76384F5102569845A932 /* Assets.xcassets in Resources */,
+				C9F0AB2FD81529C6F9ECFA0B /* poems.json in Resources */,
+				247E2D32CC9156D366E7D09A /* lroc_color.jpg in Resources */,
+				BE05A6BF0793531E5AC9A9C8 /* ldem_bump.png in Resources */,
+				D50498050B868DB2A47905DC /* ATTRIBUTION.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		307C137116AA00B30C48C3D7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AF89695CB36EF5348A3826DF /* MoonPhaseApp.swift in Sources */,
+				0131FCFF9FBAF941C58E58B3 /* Astronomy.swift in Sources */,
+				30B58C6D8CCCE8707993859B /* Poems.swift in Sources */,
+				5CDFB5716930D6E35A1B9D9A /* MoonRenderer.swift in Sources */,
+				9EBC1A5D1661A9BA0602F2A1 /* MoonSphere.swift in Sources */,
+				0487143A341F6463556785FA /* StarField.swift in Sources */,
+				1D0964C69CB3CC09525F2667 /* AppShared.swift in Sources */,
+				97368DED8982893F1CAF104C /* LiquidGlass.swift in Sources */,
+				1EE250C61D11CB14D75A6D04 /* MoonStore.swift in Sources */,
+				6C7CED185FE1B47B09C38C52 /* MoonSceneView.swift in Sources */,
+				9484EEF967994524EB9CF4F3 /* RootView.swift in Sources */,
+				E4BE423EBCEDA9A6B7F1C9CA /* ObserveView.swift in Sources */,
+				2CB2BF07535DDADA275379A8 /* DatesView.swift in Sources */,
+				5E69E6759DFD80EBE782775B /* ShareView.swift in Sources */,
+				B5C2D76787E84A31D157CE72 /* PosterComposer.swift in Sources */,
+				D10C7D843F893424A4743764 /* Theme.swift in Sources */,
+				A57CC8A3E33C5824F4DE49B1 /* Shaders.metal in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		4BDC696434CF1B0DADB8D98D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "观月";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oooq18.MoonPhase;
+				PRODUCT_NAME = MoonPhase;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		85E1D6CE0D674E74347B4339 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "观月";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oooq18.MoonPhase;
+				PRODUCT_NAME = MoonPhase;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A6EE084B60AF4D3B8FBE149B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		EC04D3FA22EB7FFCE963AF64 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		535ECB19ADFE034833488F2E /* Build configuration list for PBXNativeTarget "MoonPhase" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4BDC696434CF1B0DADB8D98D /* Release */,
+				85E1D6CE0D674E74347B4339 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		847632941260AFCBB19D24AE /* Build configuration list for PBXProject "MoonPhase" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC04D3FA22EB7FFCE963AF64 /* Debug */,
+				A6EE084B60AF4D3B8FBE149B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 962178F14D885B3FDDD43C2A /* Project object */;
+}

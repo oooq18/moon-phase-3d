@@ -4,6 +4,12 @@ A single-page 3D moon phase viewer. The disk is a real mesh lit from the Sun’s
 
 The public site is [https://oooq18.github.io/moon-phase-3d/](https://oooq18.github.io/moon-phase-3d/). Vite `base` is `/moon-phase-3d/`, and texture paths are prefixed with `import.meta.env.BASE_URL`.
 
+## Native iOS / iPadOS app (1.0.0)
+
+`ios/` contains a native SwiftUI + Metal client of the same observatory, adapted to iOS 26 Liquid Glass on iPhone and iPad. Open `ios/MoonPhase.xcodeproj` with Xcode 26; deployment target is iOS 18.0, with real `glassEffect`, `GlassEffectContainer`, `.glass` and `.glassProminent` on iOS 26 and a thin-material fallback on earlier systems.
+
+The native build keeps the same Shanghai civil time, Meeus astronomy, lunar calendar, Mid-Autumn detection, real sphere lighting, 45k-star sky, three-page structure, date range, and 2160×3840 / 2880×3840 share plates. See [`ios/README.md`](ios/README.md) for the file map and build notes.
+
 ## Run locally
 
 ```bash
