@@ -104,7 +104,7 @@ enum StarFieldBuilder {
         }
 #if DEBUG
         NSLog("StarFieldBuilder: %d stars", vertices.count)
-        debugSummary = "stars \(vertices.count)"
+        debugSummary = "stars \(vertices.count) stride \(MemoryLayout<StarVertex>.stride)"
 #endif
         return vertices
     }

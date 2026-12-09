@@ -110,10 +110,10 @@ vertex StarOut star_vertex(
     float3 color = star.color.xyz * uniforms.params.y * falloff;
     color *= mix(0.35, 1.0, extinction);
     color *= mix(float3(1.0, 0.85, 0.7), float3(1.0), extinction);
-    out.color = color;
-    out.halo = star.halo;
-    out.flicker = 1.0 + star.twinkle * sin(uniforms.params.x * 1.7 + star.phase);
-    out.pointSize = clamp(star.size * uniforms.params.z, 1.0, 6.0);
+    out.color = float3(1.0); // DEBUG: bypass buffer colour
+    out.halo = 0.0;
+    out.flicker = 1.0;
+    out.pointSize = 3.0; // DEBUG: fixed size
     return out;
 }
 
