@@ -113,6 +113,25 @@ final class MoonStore {
 
     // MARK: Mutations
 
+#if DEBUG
+    /// Simulator-only launch hooks used by the CI screenshot pass.
+    /// They are compiled out of Release builds.
+    func applyLaunchOverrides() {
+        let environment = ProcessInfo.processInfo.environment
+        if let raw = environment["MOON_START_PAGE"], let page = AppPage(rawValue: raw) {
+            self.page = page
+        }
+        if let raw = environment["MOON_START_MODE"], let mode = MoonMode(rawValue: raw) {
+            setMode(mode)
+        }
+        if let raw = environment["MOON_START_DATE"],
+           let parts = Shanghai.parseISO(raw),
+           let date = Shanghai.date(year: parts.year, month: parts.month, day: parts.day, hour: 12) {
+            setDate(date, for: 0)
+        }
+    }
+#endif
+
     func refresh() {
         for index in people.indices {
             people[index].info = LunarEngine.compute(people[index].date)

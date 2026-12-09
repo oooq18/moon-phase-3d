@@ -6,15 +6,22 @@ on:
     paths:
       - "ios/**"
       - ".github/workflows/ios-build.yml"
+      - ".github/scripts/capture_screenshots.py"
   pull_request:
     paths:
       - "ios/**"
       - ".github/workflows/ios-build.yml"
+      - ".github/scripts/capture_screenshots.py"
   workflow_dispatch:
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: macos-26
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -22,6 +29,7 @@ jobs:
         run: |
           xcodebuild -version
           xcodebuild -showsdks
+          xcrun simctl list runtimes
 
       - name: Build for iOS Simulator
         run: |
@@ -35,3 +43,47 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
             CODE_SIGNING_ALLOWED=NO \
             build
+
+      - name: Archive unsigned device build
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ios/MoonPhase.xcodeproj \
+            -scheme MoonPhase \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/MoonPhase.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            archive
+
+      - name: Package unsigned IPA
+        id: package
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/MoonPhase.xcarchive/Products/Applications/MoonPhase.app"
+          test -d "$APP"
+          VERSION=$(grep -m1 'MARKETING_VERSION = ' ios/MoonPhase.xcodeproj/project.pbxproj | sed -E 's/.*= *([^;]+);/\1/')
+          test -n "$VERSION"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/MoonPhase.app"
+          cd "$RUNNER_TEMP/ipa"
+          ditto -c -k --sequesterRsrc --keepParent Payload "MoonPhase-${VERSION}-unsigned.ipa"
+          ls -lh "MoonPhase-${VERSION}-unsigned.ipa"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Capture simulator screenshots
+        run: |
+          python3 .github/scripts/capture_screenshots.py \
+            --app "$RUNNER_TEMP/DerivedData/Build/Products/Debug-iphonesimulator/MoonPhase.app" \
+            --out screenshots
+
+      - name: Upload IPA and screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: MoonPhase-iOS-${{ steps.package.outputs.version }}-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/ipa/*.ipa
+            screenshots/*.png
+          if-no-files-found: error
+          retention-days: 30

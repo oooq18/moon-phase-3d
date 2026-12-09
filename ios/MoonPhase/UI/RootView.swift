@@ -2,10 +2,18 @@ import SwiftUI
 import UIKit
 
 struct RootView: View {
-    @State private var store = MoonStore()
+    @State private var store: MoonStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.scenePhase) private var scenePhase
+
+    init() {
+        let store = MoonStore()
+        #if DEBUG
+        store.applyLaunchOverrides()
+        #endif
+        _store = State(initialValue: store)
+    }
 
     private var wide: Bool {
         UIDevice.current.userInterfaceIdiom == .pad || horizontalSizeClass == .regular
