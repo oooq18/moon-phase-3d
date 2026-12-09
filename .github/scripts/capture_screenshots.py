@@ -167,14 +167,8 @@ def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
     warmup = os.environ.copy()
     warmup["SIMCTL_CHILD_MOON_START_PAGE"] = "observe"
     simctl("launch", udid, BUNDLE_ID, env=warmup, check=False)
-    time.sleep(25)
-    logs = simctl(
-        "spawn", udid, "log", "show", "--last", "2m",
-        "--predicate", 'process == "MoonPhase"', check=False,
-    )
-    for line in logs.stdout.splitlines():
-        if "StarFieldBuilder" in line:
-            print(line, flush=True)
+    time.sleep(20)
+    print("warmup done", flush=True)
     simctl("terminate", udid, BUNDLE_ID, check=False)
 
     for name, variables, wait in captures:

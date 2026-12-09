@@ -16,6 +16,7 @@ struct StarVertex {
 /// a small buffer, but dense enough that the sky reads as a real star field
 /// rather than a handful of dots.
 enum StarFieldBuilder {
+    static var debugSummary = "stars ?"
     private static let starRadius: Double = 380
 
     static func make() -> [StarVertex] {
@@ -103,6 +104,7 @@ enum StarFieldBuilder {
         }
 #if DEBUG
         NSLog("StarFieldBuilder: %d stars", vertices.count)
+        debugSummary = "stars \(vertices.count)"
 #endif
         return vertices
     }
