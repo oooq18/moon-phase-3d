@@ -123,7 +123,7 @@ def create_device(name: str, device_type: str, runtime: str) -> str:
 
 def boot(udid: str) -> None:
     simctl("boot", udid, check=False)
-    simctl("bootstatus", udid, "-b")
+    simctl("bootstatus", udid, "-b", timeout=300)
 
 
 
