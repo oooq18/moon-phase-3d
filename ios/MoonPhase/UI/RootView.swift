@@ -40,15 +40,12 @@ struct RootView: View {
                 page(.observe)
                     .tabItem { Label(AppPage.observe.title, systemImage: AppPage.observe.symbol) }
                     .tag(AppPage.observe)
-                    .containerBackground(Color.clear, for: .tabView)
                 page(.dates)
                     .tabItem { Label(AppPage.dates.title, systemImage: AppPage.dates.symbol) }
                     .tag(AppPage.dates)
-                    .containerBackground(Color.clear, for: .tabView)
                 page(.share)
                     .tabItem { Label(AppPage.share.title, systemImage: AppPage.share.symbol) }
                     .tag(AppPage.share)
-                    .containerBackground(Color.clear, for: .tabView)
             }
             .tint(MoonTheme.ink)
         }
@@ -78,6 +75,7 @@ struct RootView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.clear)
+        .background(TabViewChromeFix().frame(width: 1, height: 1))
     }
 
     private var header: some View {
@@ -105,6 +103,78 @@ struct RootView: View {
     }
 
 
+}
+
+/// SwiftUI's TabView is backed by a UITabBarController whose view paints the
+/// system background. That would hide the shared moon scene on iOS 26, where
+/// the floating glass tab bar is supposed to sit over the content. This tiny
+/// child controller finds the tab controller and clears every container
+/// background while leaving the native tab bar and its Liquid Glass intact.
+private struct TabViewChromeFix: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> UIViewController {
+        ChromeClearer()
+    }
+
+    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {
+        (uiViewController as? ChromeClearer)?.apply()
+    }
+}
+
+private final class ChromeClearer: UIViewController {
+    override func loadView() {
+        let view = UIView()
+        view.backgroundColor = .clear
+        view.isOpaque = false
+        view.isUserInteractionEnabled = false
+        self.view = view
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        apply()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        apply()
+    }
+
+    func apply() {
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            var candidate: UIViewController? = self.parent
+            while let current = candidate {
+                if let tab = current as? UITabBarController {
+                    self.clear(tab)
+                    return
+                }
+                candidate = current.parent
+            }
+        }
+    }
+
+    private func clear(_ tab: UITabBarController) {
+        tab.view.backgroundColor = .clear
+        tab.view.isOpaque = false
+        for child in tab.children {
+            child.view.backgroundColor = .clear
+            child.view.isOpaque = false
+            clearContainers(in: child.view)
+        }
+        tab.tabBar.isTranslucent = true
+    }
+
+    private func clearContainers(in view: UIView) {
+        for subview in view.subviews {
+            if subview is UITabBar { continue }
+            if subview.backgroundColor != nil {
+                subview.backgroundColor = .clear
+            }
+            subview.isOpaque = false
+            if subview is UIVisualEffectView { continue }
+            clearContainers(in: subview)
+        }
+    }
 }
 
 struct VignetteView: View {
