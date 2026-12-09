@@ -95,6 +95,11 @@ jobs:
             --out screenshots \
             --only observe
 
+      - name: Show crash reports
+        if: always()
+        run: |
+          find "$HOME/Library/Logs/DiagnosticReports" -name '*MoonPhase*' -mmin -15 -print -exec sed -n '1,60p' {} \; || true
+
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
