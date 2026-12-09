@@ -55,10 +55,16 @@ CAPTURES = (
 )
 
 
-def simctl(*args: str, check: bool = True, env: dict | None = None) -> subprocess.CompletedProcess:
+def simctl(*args: str, check: bool = True, env: dict | None = None,
+           timeout: int = 120) -> subprocess.CompletedProcess:
     command = ["xcrun", "simctl", *args]
     print("+", " ".join(command), flush=True)
-    result = subprocess.run(command, text=True, capture_output=True, env=env)
+    try:
+        result = subprocess.run(command, text=True, capture_output=True, env=env,
+                                timeout=timeout)
+    except subprocess.TimeoutExpired:
+        print("SIMCTL TIMEOUT:", " ".join(command), flush=True)
+        raise SystemExit(f"simctl timed out: {' '.join(command)}")
     if result.stdout.strip():
         print(result.stdout.strip(), flush=True)
     if result.returncode != 0:
