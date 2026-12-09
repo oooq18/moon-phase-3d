@@ -55,8 +55,7 @@ fragment float4 sky_fragment(
     // so the dust lanes stay crisp without bringing back the 1-pixel Gaia
     // stars that made the old 4K JPEG look like television static.
     float3 sky = skyMap.sample(skySampler, skyUV, level(0.65)).rgb;
-    float3 stars = starMap.sample(skySampler, skyUV, level(0.0)).rgb;
-    float3 color = sky * 0.96 + stars;
+    float3 color = sky * 0.96;
 
     // A sub-LSB dither keeps the very dark sky from banding on OLED.
     float2 cell = in.position.xy;
@@ -111,10 +110,10 @@ vertex StarOut star_vertex(
     float3 color = star.color.xyz * uniforms.params.y * falloff;
     color *= mix(0.35, 1.0, extinction);
     color *= mix(float3(1.0, 0.85, 0.7), float3(1.0), extinction);
-    out.color = float3(1.0, 0.0, 1.0); // DEBUG point pipeline probe
-    out.halo = 0.0;
-    out.flicker = 1.0; // was never written: fragment multiplied alpha by 0
-    out.pointSize = 24.0;
+    out.color = color;
+    out.halo = star.halo;
+    out.flicker = 1.0 + star.twinkle * sin(uniforms.params.x * 1.7 + star.phase);
+    out.pointSize = clamp(star.size * uniforms.params.z, 1.0, 6.0);
     return out;
 }
 
