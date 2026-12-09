@@ -4,3 +4,6 @@ dist
 *.log
 .vite
 agent-tools
+
+__pycache__/
+*.pyc
