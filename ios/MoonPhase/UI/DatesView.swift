@@ -7,6 +7,7 @@ struct DatesView: View {
 
     @Namespace private var modeSelection
     @State private var appeared = false
+    @State private var debugDateSheet = false
 
     private var visibleCount: Int {
         store.mode == .single ? 1 : 2
@@ -37,13 +38,18 @@ struct DatesView: View {
             #if DEBUG
             if ProcessInfo.processInfo.environment["MOON_DATE_SHEET"] == "1" {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
-                    editing = true
+                    debugDateSheet = true
                 }
             }
             #endif
         }
         .onDisappear { appeared = false }
         .animation(.easeInOut(duration: 0.3), value: store.mode)
+        .sheet(isPresented: $debugDateSheet) {
+            MoonDatePickerSheet(store: store, index: store.activeIndex)
+                .presentationDetents([.height(420)])
+                .presentationDragIndicator(.visible)
+        }
     }
 
     private var modeSwitch: some View {
