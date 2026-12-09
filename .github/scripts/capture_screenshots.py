@@ -34,7 +34,7 @@ def simctl_json(*args: str) -> dict:
 
 
 def newest_ios_runtime() -> str:
-    runtimes = simctl_json("list", "runtimes")["runtimes"]
+    runtimes = simctl_json("list", "-j", "runtimes")["runtimes"]
     available = [
         item
         for item in runtimes
@@ -51,7 +51,7 @@ def newest_ios_runtime() -> str:
 
 
 def pick_device_type(preferred: list[str], fallback_prefix: str, exclude: tuple[str, ...]) -> str:
-    device_types = simctl_json("list", "devicetypes")["devicetypes"]
+    device_types = simctl_json("list", "-j", "devicetypes")["devicetypes"]
     by_name = {item["name"]: item["identifier"] for item in device_types}
     for name in preferred:
         if name in by_name:
