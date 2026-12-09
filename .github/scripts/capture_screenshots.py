@@ -140,6 +140,14 @@ def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
            check=False)
     simctl("ui", udid, "appearance", "dark", check=False)
 
+    # The first launch builds the 45k-star field and compiles Metal shaders.
+    # On CI iPads that can take tens of seconds, so warm up before capturing.
+    warmup = os.environ.copy()
+    warmup["SIMCTL_CHILD_MOON_START_PAGE"] = "observe"
+    simctl("launch", udid, BUNDLE_ID, env=warmup, check=False)
+    time.sleep(25)
+    simctl("terminate", udid, BUNDLE_ID, check=False)
+
     for name, variables, wait in captures:
         simctl("terminate", udid, BUNDLE_ID, check=False)
         environment = os.environ.copy()
