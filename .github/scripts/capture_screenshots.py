@@ -64,7 +64,9 @@ def simctl(*args: str, check: bool = True, env: dict | None = None,
                                 timeout=timeout)
     except subprocess.TimeoutExpired:
         print("SIMCTL TIMEOUT:", " ".join(command), flush=True)
-        raise SystemExit(f"simctl timed out: {' '.join(command)}")
+        if check:
+            raise SystemExit(f"simctl timed out: {' '.join(command)}")
+        return subprocess.CompletedProcess(command, 124, "", "timeout")
     if result.stdout.strip():
         print(result.stdout.strip(), flush=True)
     if result.returncode != 0:
@@ -126,6 +128,11 @@ def boot(udid: str) -> None:
     simctl("bootstatus", udid, "-b", timeout=300)
 
 
+def terminate(udid: str) -> None:
+    # simctl terminate can hang for minutes on fresh iOS 26 simulators.
+    simctl("terminate", udid, BUNDLE_ID, check=False, timeout=15)
+
+
 
 def set_reduce_transparency(udid: str, enabled: bool) -> None:
     """Toggle the simulator's Reduce Transparency accessibility setting."""
@@ -175,10 +182,10 @@ def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
     simctl("launch", udid, BUNDLE_ID, env=warmup, check=False)
     time.sleep(20)
     print("warmup done", flush=True)
-    simctl("terminate", udid, BUNDLE_ID, check=False)
+    terminate(udid)
 
     for name, variables, wait in captures:
-        simctl("terminate", udid, BUNDLE_ID, check=False)
+        terminate(udid)
         environment = os.environ.copy()
         for key, value in variables.items():
             environment["SIMCTL_CHILD_" + key] = value
@@ -197,7 +204,7 @@ def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
         # The dates card is the place where the glass fallback is visible.
         # This uses the app's DEBUG launch hook, which drives the exact same
         # solid-surface branch as the system Reduce Transparency setting.
-        simctl("terminate", udid, BUNDLE_ID, check=False)
+        terminate(udid)
         environment = os.environ.copy()
         environment["SIMCTL_CHILD_MOON_START_PAGE"] = "dates"
         environment["SIMCTL_CHILD_MOON_START_DATE"] = FULL_MOON
@@ -208,8 +215,8 @@ def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
         simctl("io", udid, "screenshot", path)
         print(f"saved {path}", flush=True)
 
-    simctl("terminate", udid, BUNDLE_ID, check=False)
-    simctl("shutdown", udid, check=False)
+    terminate(udid)
+    simctl("shutdown", udid, check=False, timeout=30)
 
 
 def main() -> None:
