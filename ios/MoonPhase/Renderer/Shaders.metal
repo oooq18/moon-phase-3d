@@ -137,7 +137,7 @@ struct StarOut {
 
 vertex StarOut star_vertex(
     uint vertexID [[vertex_id]],
-    const StarVertex *stars [[buffer(0)]],
+    const device StarVertex *stars [[buffer(0)]],
     constant StarUniforms &uniforms [[buffer(1)]]
 ) {
     StarVertex star = stars[vertexID];
@@ -245,7 +245,7 @@ struct MoonOut {
 
 vertex MoonOut moon_vertex(
     uint vertexID [[vertex_id]],
-    const MoonVertex *vertices [[buffer(0)]],
+    const device MoonVertex *vertices [[buffer(0)]],
     constant MoonUniforms &uniforms [[buffer(1)]]
 ) {
     MoonVertex vertex = vertices[vertexID];
