@@ -248,25 +248,25 @@ vertex MoonOut moon_vertex(
     const device MoonVertex *vertices [[buffer(0)]],
     constant MoonUniforms &uniforms [[buffer(1)]]
 ) {
-    MoonVertex vertex = vertices[vertexID];
-    float lon = (vertex.uv.x - 0.5) * 6.2831853;
-    float lat = (0.5 - vertex.uv.y) * 3.14159265;
+    MoonVertex v = vertices[vertexID];
+    float lon = (v.uv.x - 0.5) * 6.2831853;
+    float lat = (0.5 - v.uv.y) * 3.14159265;
     float3 tangent = normalize(float3(
         cos(lat) * cos(lon),
         0.0,
         -cos(lat) * sin(lon) + 0.00001
     ));
-    float3 bitangent = normalize(cross(tangent, vertex.normal.xyz));
+    float3 bitangent = normalize(cross(tangent, v.normal.xyz));
 
-    float4 world = uniforms.model * float4(vertex.position.xyz, 1.0);
+    float4 world = uniforms.model * float4(v.position.xyz, 1.0);
 
     MoonOut out;
     out.position = uniforms.viewProjection * world;
     out.worldPos = world.xyz;
-    out.worldNormal = normalize((uniforms.model * float4(vertex.normal.xyz, 0.0)).xyz);
+    out.worldNormal = normalize((uniforms.model * float4(v.normal.xyz, 0.0)).xyz);
     out.tangent = normalize((uniforms.model * float4(tangent, 0.0)).xyz);
     out.bitangent = normalize((uniforms.model * float4(bitangent, 0.0)).xyz);
-    out.uv = vertex.uv;
+    out.uv = v.uv;
     return out;
 }
 
