@@ -774,6 +774,7 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
         starDescriptor.vertexFunction = library.makeFunction(name: "star_vertex")
         starDescriptor.fragmentFunction = library.makeFunction(name: "star_fragment")
         starDescriptor.rasterSampleCount = sampleCount
+        starDescriptor.inputPrimitiveTopology = .point
         starDescriptor.colorAttachments[0].pixelFormat = colorFormat
         starDescriptor.depthAttachmentPixelFormat = .depth32Float
         starDescriptor.colorAttachments[0].isBlendingEnabled = true

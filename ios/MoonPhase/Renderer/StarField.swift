@@ -101,6 +101,9 @@ enum StarFieldBuilder {
                 depth: 1
             ))
         }
+#if DEBUG
+        print("StarFieldBuilder: \(vertices.count) stars")
+#endif
         return vertices
     }
 
