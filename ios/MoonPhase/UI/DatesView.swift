@@ -279,6 +279,7 @@ struct MoonDatePickerSheet: View {
             )
             .datePickerStyle(.wheel)
             .labelsHidden()
+            .colorScheme(.dark)
             .environment(\.timeZone, Shanghai.timeZone)
             .environment(\.calendar, Shanghai.calendar)
             .environment(\.locale, Locale(identifier: "zh_Hans_CN"))
