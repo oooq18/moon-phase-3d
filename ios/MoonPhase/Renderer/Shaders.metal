@@ -98,18 +98,6 @@ vertex StarOut star_vertex(
     constant StarUniforms &uniforms [[buffer(1)]]
 ) {
     StarOut out;
-    if (vertexID < 6) {
-        float2 c = vertexID == 0 || vertexID == 3 ? float2(-1.0, -1.0)
-            : vertexID == 1 ? float2(1.0, -1.0)
-            : vertexID == 2 || vertexID == 4 ? float2(1.0, 1.0)
-            : float2(-1.0, 1.0);
-        out.position = float4(0.65 + c.x * 0.08, 0.65 + c.y * 0.08, 0.0, 1.0);
-        out.uv = c;
-        out.color = float3(1.0, 0.0, 0.0);
-        out.halo = 0.0;
-        out.flicker = 1.0;
-        return out;
-    }
     uint starIndex = vertexID / 6;
     uint cornerIndex = vertexID % 6;
     StarVertex star = stars[starIndex];
@@ -132,7 +120,7 @@ vertex StarOut star_vertex(
 
     out.position = uniforms.viewProjection * float4(world, 1.0);
     out.uv = corner;
-    out.color = float3(1.0); // DEBUG bypass buffer colour
+    out.color = star.color.xyz * 1.35;
     out.halo = star.halo;
     out.flicker = 1.0 + star.twinkle * sin(uniforms.params.x * 1.7 + star.phase);
     return out;
@@ -149,12 +137,12 @@ fragment float4 star_fragment(
     float r = sqrt(r2);
     float halo = clamp(in.halo, 0.0, 1.0);
 
-    float core = exp(-r * r * 18.0);
-    float wing = exp(-r * r * 4.0) * 0.35 * smoothstep(0.2, 0.9, halo);
-    float veil = exp(-r * r * 1.6) * 0.10 * smoothstep(0.5, 1.0, halo);
+    float core = exp(-r * r * 12.0);
+    float wing = exp(-r * r * 3.2) * 0.45 * smoothstep(0.15, 0.85, halo);
+    float veil = exp(-r * r * 1.4) * 0.18 * smoothstep(0.4, 1.0, halo);
 
     float body = core + wing + veil;
-    float alpha = clamp(body * in.flicker, 0.0, 1.0);
+    float alpha = clamp(body * in.flicker * 1.9, 0.0, 1.0);
     if (alpha < 0.02) {
         discard_fragment();
     }

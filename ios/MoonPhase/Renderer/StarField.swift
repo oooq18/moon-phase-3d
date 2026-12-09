@@ -74,7 +74,7 @@ enum StarFieldBuilder {
             let gain = min(2.4, 0.10 + 0.30 * pow(flux, 0.32))
             let tint = starTint(colorIndex)
             let brightness = clamp((6.5 - magnitude) / 8.0, 0, 1)
-            let size = 0.9 + 1.6 * pow(brightness, 2.5)
+            let size = 1.35 + 2.2 * pow(brightness, 2.2)
             let halo = magnitude < 1.8
                 ? clamp(pow((1.8 - magnitude) / 3.4, 2), 0, 1)
                 : 0
