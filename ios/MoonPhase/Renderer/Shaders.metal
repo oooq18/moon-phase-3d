@@ -113,6 +113,7 @@ vertex StarOut star_vertex(
     color *= mix(float3(1.0, 0.85, 0.7), float3(1.0), extinction);
     out.color = float3(1.0, 0.0, 1.0); // DEBUG point pipeline probe
     out.halo = 0.0;
+    out.flicker = 1.0; // was never written: fragment multiplied alpha by 0
     out.pointSize = 24.0;
     return out;
 }
