@@ -20,14 +20,17 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
       - name: Select Xcode 26
         run: |
-          XCODE_APP=$(ls -d /Applications/Xcode_26*.app | sort | tail -1)
+          XCODE_APP=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort | tail -1)
+          if [ -z "$XCODE_APP" ]; then
+            XCODE_APP=$(xcode-select -p | sed 's|/Contents/Developer||')
+          fi
           test -d "$XCODE_APP"
           sudo xcode-select -s "$XCODE_APP"
           xcodebuild -version
