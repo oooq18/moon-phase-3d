@@ -280,13 +280,13 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
                 pixelScale,
                 latestState.reduceMotion ? 0 : 1
             ),
-            camera: SIMD4<Float>(0, 0, layout.distance, Float(skyAngle))
+            camera: SIMD4<Float>(0, 0, layout.distance, Float(view.bounds.height))
         )
         encoder.setDepthStencilState(depthAlways)
         encoder.setRenderPipelineState(pipelines.stars)
         encoder.setVertexBuffer(starBuffer, offset: 0, index: 0)
         encoder.setVertexBytes(&starUniforms, length: MemoryLayout<StarUniforms>.stride, index: 1)
-        encoder.drawPrimitives(type: .point, vertexStart: 0, vertexCount: starCount)
+        encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: starCount * 6)
 
         encoder.setDepthStencilState(depthLessWrite)
         encoder.setRenderPipelineState(pipelines.moon)
@@ -565,13 +565,13 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
             skyToWorld: skyToWorld,
             viewProjection: viewProjection,
             params: SIMD4<Float>(0, reveal, Float(height) / 900.0, 0),
-            camera: SIMD4<Float>(0, 0, distance, skyAngleRadians)
+            camera: SIMD4<Float>(0, 0, distance, Float(height))
         )
         encoder.setDepthStencilState(depthAlways)
         encoder.setRenderPipelineState(pipelines.stars)
         encoder.setVertexBuffer(starBuffer, offset: 0, index: 0)
         encoder.setVertexBytes(&starUniforms, length: MemoryLayout<StarUniforms>.stride, index: 1)
-        encoder.drawPrimitives(type: .point, vertexStart: 0, vertexCount: starCount)
+        encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: starCount * 6)
 
         encoder.setDepthStencilState(depthLessWrite)
         encoder.setRenderPipelineState(pipelines.moon)

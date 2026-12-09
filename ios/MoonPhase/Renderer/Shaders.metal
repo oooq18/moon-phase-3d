@@ -86,10 +86,10 @@ struct StarUniforms {
 
 struct StarOut {
     float4 position [[position]];
+    float2 uv;
     float3 color;
     float halo;
     float flicker;
-    float pointSize [[point_size]];
 };
 
 vertex StarOut star_vertex(
@@ -97,36 +97,44 @@ vertex StarOut star_vertex(
     const device StarVertex *stars [[buffer(0)]],
     constant StarUniforms &uniforms [[buffer(1)]]
 ) {
-    StarVertex star = stars[vertexID];
-    float3 turned = star.position.xyz;
-    float4 world = uniforms.skyToWorld * float4(turned, 1.0);
-    StarOut out;
-    out.position = uniforms.viewProjection * world;
+    uint starIndex = vertexID / 6;
+    uint cornerIndex = vertexID % 6;
+    StarVertex star = stars[starIndex];
 
-    float distance = max(24.0, uniforms.camera.z - world.z);
-    float falloff = clamp(pow(210.0 / distance, 0.4), 0.82, 1.08);
-    float altitude = normalize(turned).y;
-    float extinction = smoothstep(-0.15, 0.45, altitude);
-    float3 color = star.color.xyz * uniforms.params.y * falloff;
-    color *= mix(0.35, 1.0, extinction);
-    color *= mix(float3(1.0, 0.85, 0.7), float3(1.0), extinction);
-    out.color = float3(1.0); // DEBUG: bypass buffer colour
-    out.halo = 0.0;
-    out.flicker = 1.0;
-    out.pointSize = 3.0; // DEBUG: fixed size
+    float3 center = (uniforms.skyToWorld * float4(star.position.xyz, 1.0)).xyz;
+    float3 toCamera = normalize(uniforms.camera.xyz - center);
+    float3 right = normalize(cross(float3(0.0, 1.0, 0.0), toCamera));
+    float3 up = normalize(cross(toCamera, right));
+    float distance = length(uniforms.camera.xyz - center);
+    float yScale = max(1.0, uniforms.viewProjection.columns[1].y);
+    float halfSize = max(0.6, star.size) * distance
+        / (max(1.0, uniforms.camera.w) * yScale);
+
+    const float2 corners[6] = {
+        float2(-1.0, -1.0), float2(1.0, -1.0), float2(1.0, 1.0),
+        float2(-1.0, -1.0), float2(1.0, 1.0), float2(-1.0, 1.0)
+    };
+    float2 corner = corners[cornerIndex];
+    float3 world = center + right * corner.x * halfSize + up * corner.y * halfSize;
+
+    StarOut out;
+    out.position = uniforms.viewProjection * float4(world, 1.0);
+    out.uv = corner;
+    out.color = star.color.xyz;
+    out.halo = star.halo;
+    out.flicker = 1.0 + star.twinkle * sin(uniforms.params.x * 1.7 + star.phase);
     return out;
 }
 
 fragment float4 star_fragment(
-    StarOut in [[stage_in]],
-    float2 pointCoord [[point_coord]]
+    StarOut in [[stage_in]]
 ) {
-    float2 p = pointCoord - float2(0.5, 0.5);
-    float r2 = dot(p, p);
-    if (r2 > 0.25) {
+    float2 uv = in.uv;
+    float r2 = dot(uv, uv);
+    if (r2 > 1.0) {
         discard_fragment();
     }
-    float r = sqrt(r2) * 2.0;
+    float r = sqrt(r2);
     float halo = clamp(in.halo, 0.0, 1.0);
 
     float core = exp(-r * r * 18.0);
