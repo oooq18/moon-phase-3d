@@ -41,3 +41,5 @@ Bright star catalogue
   In this repo: bright_stars.json — stars with magnitude ≤ 7.5, reduced to
   right ascension (hours), declination (degrees), magnitude and B−V colour
   index. The derived JSON is shared under the same CC BY-SA 4.0 licence.
+  In this repo: star_map_4k.png — the same catalogue projected to the
+  equirectangular sky and rasterised as a transparent-black star overlay.

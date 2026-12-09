@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		9B8E4D32EA5C761B2D3E4F5A /* starmap_2020_4k.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 8A7F3C21D9E4B650A1C2D3E4 /* starmap_2020_4k.jpg */; };
 		B0D1F2540C7E983D5F607182 /* bright_stars.json in Resources */ = {isa = PBXBuildFile; fileRef = A9C0E143FB6D872C4E5F6071 /* bright_stars.json */; };
+		B0D1F2540C7E983D5F607183 /* star_map_4k.png in Resources */ = {isa = PBXBuildFile; fileRef = A9C0E143FB6D872C4E5F6072 /* star_map_4k.png */; };
 		0131FCFF9FBAF941C58E58B3 /* Astronomy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DC248B9120E4442E972D84A /* Astronomy.swift */; };
 		0487143A341F6463556785FA /* StarField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C77274B80E3453FF25BB943 /* StarField.swift */; };
 		1D0964C69CB3CC09525F2667 /* AppShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EEFC7A630A0E024EFE3D137 /* AppShared.swift */; };
@@ -36,6 +37,7 @@
 /* Begin PBXFileReference section */
 		8A7F3C21D9E4B650A1C2D3E4 /* starmap_2020_4k.jpg */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.jpeg; path = starmap_2020_4k.jpg; sourceTree = "<group>"; };
 		A9C0E143FB6D872C4E5F6071 /* bright_stars.json */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json; path = bright_stars.json; sourceTree = "<group>"; };
+		A9C0E143FB6D872C4E5F6072 /* star_map_4k.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = star_map_4k.png; sourceTree = "<group>"; };
 		100E211DD26F351E267A220B /* MoonStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MoonStore.swift; sourceTree = "<group>"; };
 		19155DB7CC4EBB23FB5183A8 /* lroc_color.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = lroc_color.jpg; sourceTree = "<group>"; };
 		1DC248B9120E4442E972D84A /* Astronomy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Astronomy.swift; sourceTree = "<group>"; };
@@ -131,6 +133,7 @@
 				C4EACA1953B7093EFF697DDC /* poems.json */,
 				8A7F3C21D9E4B650A1C2D3E4 /* starmap_2020_4k.jpg */,
 				A9C0E143FB6D872C4E5F6071 /* bright_stars.json */,
+				A9C0E143FB6D872C4E5F6072 /* star_map_4k.png */,
 				19155DB7CC4EBB23FB5183A8 /* lroc_color.jpg */,
 				CEDAE84C57B7B03B5B9D3E36 /* ldem_bump.png */,
 				4D1D51BA083B2EF3B281BDC4 /* ATTRIBUTION.txt */,
@@ -232,6 +235,7 @@
 				C9F0AB2FD81529C6F9ECFA0B /* poems.json in Resources */,
 				9B8E4D32EA5C761B2D3E4F5A /* starmap_2020_4k.jpg in Resources */,
 				B0D1F2540C7E983D5F607182 /* bright_stars.json in Resources */,
+				B0D1F2540C7E983D5F607183 /* star_map_4k.png in Resources */,
 				247E2D32CC9156D366E7D09A /* lroc_color.jpg in Resources */,
 				BE05A6BF0793531E5AC9A9C8 /* ldem_bump.png in Resources */,
 				D50498050B868DB2A47905DC /* ATTRIBUTION.txt in Resources */,

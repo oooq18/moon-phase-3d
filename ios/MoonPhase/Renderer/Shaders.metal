@@ -32,6 +32,7 @@ fragment float4 sky_fragment(
     constant SkyUniforms &uniforms [[buffer(0)]],
     constant float2 &viewport [[buffer(1)]],
     texture2d<float> skyMap [[texture(0)]],
+    texture2d<float> starMap [[texture(1)]],
     sampler skySampler [[sampler(0)]]
 ) {
     float2 uv = in.position.xy / viewport;
@@ -54,7 +55,8 @@ fragment float4 sky_fragment(
     // so the dust lanes stay crisp without bringing back the 1-pixel Gaia
     // stars that made the old 4K JPEG look like television static.
     float3 sky = skyMap.sample(skySampler, skyUV, level(0.65)).rgb;
-    float3 color = sky * 0.96;
+    float3 stars = starMap.sample(skySampler, skyUV, level(0.0)).rgb;
+    float3 color = sky * 0.96 + stars;
 
     // A sub-LSB dither keeps the very dark sky from banding on OLED.
     float2 cell = in.position.xy;
