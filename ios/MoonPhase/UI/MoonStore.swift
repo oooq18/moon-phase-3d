@@ -98,7 +98,7 @@ final class MoonStore {
     }
 
     var skyPose: Double {
-        Double(Shanghai.dayIndex(focusPerson.date)) * AppPage.skyPosePerDay
+        Double(Shanghai.dayIndex(focusPerson.date)) * AppPage.skyPosePerDay + AppPage.skyPoseOffset
     }
 
     func sceneState(reduceMotion: Bool) -> MoonSceneState {

@@ -12,8 +12,9 @@ struct StarVertex {
 }
 
 /// The bright half of the night sky, taken from the HYG database (which merges
-/// Hipparcos, Yale BSC, and Gaia). Only naked-eye stars down to magnitude 6.5
-/// are kept, so the buffer stays small and the real constellations survive.
+/// Hipparcos, Yale BSC, and Gaia). Stars down to magnitude 7.5 are kept: still
+/// a small buffer, but dense enough that the sky reads as a real star field
+/// rather than a handful of dots.
 enum StarFieldBuilder {
     private static let starRadius: Double = 380
 

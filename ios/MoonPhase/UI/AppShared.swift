@@ -27,6 +27,10 @@ enum AppPage: String, CaseIterable, Identifiable {
     /// A resting shift of 108° per civil day, the same as the web sky.
     static let skyPosePerDay = 108.0 * Double.pi / 180.0
 
+    /// Put the default view on a rich part of the sky instead of the empty
+    /// galactic poles that 108°/day happens to land on for common dates.
+    static let skyPoseOffset = 264.0 * Double.pi / 180.0
+
     func bottomFraction(wide: Bool) -> CGFloat {
         switch self {
         case .observe:

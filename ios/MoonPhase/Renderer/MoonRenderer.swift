@@ -167,7 +167,7 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
             pairTo = pairBlend
             pairDuration = 0
             skyAnchorDay = state.dayIndex
-            skyDateFrom = Double(state.dayIndex) * AppPage.skyPosePerDay
+            skyDateFrom = Double(state.dayIndex) * AppPage.skyPosePerDay + AppPage.skyPoseOffset
             skyDateTo = skyDateFrom
             skyDateDuration = 0
             currentBottomFraction = state.page.bottomFraction(wide: wideLayout)
@@ -192,7 +192,7 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
         }
 
         if state.dayIndex != skyAnchorDay {
-            let pose = Double(state.dayIndex) * AppPage.skyPosePerDay
+            let pose = Double(state.dayIndex) * AppPage.skyPosePerDay + AppPage.skyPoseOffset
             let from = currentDateAngle(at: now)
             let days = abs(state.dayIndex - (skyAnchorDay ?? state.dayIndex))
             let sign: Double = state.dayIndex >= (skyAnchorDay ?? state.dayIndex) ? 1 : -1
