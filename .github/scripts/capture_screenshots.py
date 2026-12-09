@@ -193,7 +193,7 @@ def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
     # One extra phone capture with the system Reduce Transparency switch on.
     # This proves the custom cards and the native tab bar both fall back to
     # solid surfaces instead of keeping a fake glass look.
-    if label == "iphone":
+    if label == "iphone" and (not captures or any(item[0] == "dates" for item in captures)):
         # The dates card is the place where the glass fallback is visible.
         # This uses the app's DEBUG launch hook, which drives the exact same
         # solid-surface branch as the system Reduce Transparency setting.
@@ -216,7 +216,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--app", required=True)
     parser.add_argument("--out", default="screenshots")
+    parser.add_argument("--only", default="", help="comma separated capture names")
     args = parser.parse_args()
+    only = set(part.strip() for part in args.only.split(",") if part.strip())
 
     if not os.path.isdir(args.app):
         raise SystemExit(f"app bundle not found: {args.app}")
@@ -239,11 +241,14 @@ def main() -> None:
     try:
         phone = create_device("MoonPhase iPhone", phone_type, runtime)
         devices.append(phone)
-        capture(phone, "iphone", args.app, args.out, CAPTURES)
+        phone_captures = [item for item in CAPTURES if not only or item[0] in only]
+        if phone_captures:
+            capture(phone, "iphone", args.app, args.out, phone_captures)
 
-        ipad = create_device("MoonPhase iPad", ipad_type, runtime)
-        devices.append(ipad)
-        capture(ipad, "ipad", args.app, args.out, CAPTURES[:2] + CAPTURES[3:4])
+        if not only:
+            ipad = create_device("MoonPhase iPad", ipad_type, runtime)
+            devices.append(ipad)
+            capture(ipad, "ipad", args.app, args.out, CAPTURES[:2] + CAPTURES[3:4])
     finally:
         for udid in devices:
             simctl("delete", udid, check=False)

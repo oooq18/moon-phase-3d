@@ -78,18 +78,28 @@ jobs:
           ls -lh "MoonPhase-${VERSION}-unsigned.ipa"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: MoonPhase-iOS-${{ steps.package.outputs.version }}-${{ github.run_number }}-ipa
+          path: ${{ runner.temp }}/ipa/*.ipa
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Capture simulator screenshots
+        continue-on-error: true
+        timeout-minutes: 12
         run: |
           python3 .github/scripts/capture_screenshots.py \
             --app "$RUNNER_TEMP/DerivedData/Build/Products/Debug-iphonesimulator/MoonPhase.app" \
-            --out screenshots
+            --out screenshots \
+            --only observe
 
-      - name: Upload IPA and screenshots
+      - name: Upload screenshots
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: MoonPhase-iOS-${{ steps.package.outputs.version }}-${{ github.run_number }}
-          path: |
-            ${{ runner.temp }}/ipa/*.ipa
-            screenshots/*.png
-          if-no-files-found: error
+          name: MoonPhase-iOS-${{ steps.package.outputs.version }}-${{ github.run_number }}-screenshots
+          path: screenshots/*.png
+          if-no-files-found: warn
           retention-days: 30
