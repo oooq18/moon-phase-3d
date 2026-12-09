@@ -49,6 +49,7 @@ struct DatesView: View {
             MoonDatePickerSheet(store: store, index: store.activeIndex)
                 .presentationDetents([.height(420)])
                 .presentationDragIndicator(.visible)
+                .presentationBackground(.ultraThinMaterial)
         }
     }
 
@@ -220,6 +221,7 @@ struct PersonDatePill: View {
             MoonDatePickerSheet(store: store, index: index)
                 .presentationDetents([.height(420)])
                 .presentationDragIndicator(.visible)
+                .presentationBackground(.ultraThinMaterial)
         }
     }
 }
@@ -305,6 +307,6 @@ struct MoonDatePickerSheet: View {
         .padding(.horizontal, 24)
         .padding(.top, 26)
         .padding(.bottom, 18)
-        .presentationBackground(Color(red: 0.075, green: 0.08, blue: 0.092))
+        .presentationBackground(.ultraThinMaterial)
     }
 }

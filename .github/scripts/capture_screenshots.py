@@ -187,17 +187,19 @@ def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
     # This proves the custom cards and the native tab bar both fall back to
     # solid surfaces instead of keeping a fake glass look.
     if label == "iphone":
-        set_reduce_transparency(udid, True)
+        # The dates card is the place where the glass fallback is visible.
+        # This uses the app's DEBUG launch hook, which drives the exact same
+        # solid-surface branch as the system Reduce Transparency setting.
         simctl("terminate", udid, BUNDLE_ID, check=False)
         environment = os.environ.copy()
-        environment["SIMCTL_CHILD_MOON_START_PAGE"] = "observe"
+        environment["SIMCTL_CHILD_MOON_START_PAGE"] = "dates"
         environment["SIMCTL_CHILD_MOON_START_DATE"] = FULL_MOON
+        environment["SIMCTL_CHILD_MOON_REDUCE_TRANSPARENCY"] = "1"
         simctl("launch", udid, BUNDLE_ID, env=environment, check=False)
         time.sleep(9)
-        path = os.path.join(out_dir, "iphone-observe-reduce-transparency.png")
+        path = os.path.join(out_dir, "iphone-dates-reduce-transparency.png")
         simctl("io", udid, "screenshot", path)
         print(f"saved {path}", flush=True)
-        set_reduce_transparency(udid, False)
 
     simctl("terminate", udid, BUNDLE_ID, check=False)
     simctl("shutdown", udid, check=False)

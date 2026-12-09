@@ -24,10 +24,20 @@ private struct MoonGlassModifier<S: Shape>: ViewModifier {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.colorSchemeContrast) private var contrast
 
+    /// Debug-only screenshot hook. The system switch is the real source of
+    /// truth; this lets CI prove the solid fallback without fighting simctl.
+    private var forceReduceTransparency: Bool {
+#if DEBUG
+        ProcessInfo.processInfo.environment["MOON_REDUCE_TRANSPARENCY"] == "1"
+#else
+        false
+#endif
+    }
+
     @ViewBuilder
     func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
-            if reduceTransparency {
+            if reduceTransparency || forceReduceTransparency {
                 solid(content)
             } else if let tint {
                 if interactive {
@@ -41,7 +51,7 @@ private struct MoonGlassModifier<S: Shape>: ViewModifier {
                 content.glassEffect(.regular, in: shape)
             }
         } else {
-            if reduceTransparency {
+            if reduceTransparency || forceReduceTransparency {
                 solid(content)
             } else {
                 content

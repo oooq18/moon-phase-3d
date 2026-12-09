@@ -113,6 +113,7 @@ struct DateCapsule: View {
                 MoonDatePickerSheet(store: store, index: store.focusIndex)
                     .presentationDetents([.height(420)])
                     .presentationDragIndicator(.visible)
+                    .presentationBackground(.ultraThinMaterial)
             }
 
             Button {

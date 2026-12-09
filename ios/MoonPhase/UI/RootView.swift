@@ -80,7 +80,7 @@ struct RootView: View {
 
     private var header: some View {
         HStack(alignment: .center) {
-            Text("观月")
+            Text(store.page.title)
                 .font(MoonTheme.serif(17))
                 .tracking(7)
                 .foregroundStyle(MoonTheme.ink.opacity(0.9))
