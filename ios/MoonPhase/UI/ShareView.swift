@@ -52,9 +52,11 @@ struct ShareView: View {
             HStack(alignment: .top, spacing: 14) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("留下这一轮月亮。")
-                        .font(MoonTheme.serif(wide ? 26 : 23))
+                        .font(MoonTheme.serif(wide ? 26 : (pair ? 19 : 23)))
                         .tracking(wide ? 4 : 2.6)
                         .foregroundStyle(MoonTheme.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.82)
                     Text("单月的图片带一句诗。双月没有诗，左右各写月相、名字和日期。")
                         .font(MoonTheme.sans(wide ? 13 : 12))
                         .lineSpacing(4)

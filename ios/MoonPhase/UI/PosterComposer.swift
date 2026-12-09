@@ -59,7 +59,13 @@ enum PosterComposer {
 
         return UIGraphicsImageRenderer(size: size, format: format).image { context in
             let ctx = context.cgContext
+            // The Metal readback arrives bottom-up; flip the plate once so the
+            // moon sits where the layout expects it and the type stays upright.
+            ctx.saveGState()
+            ctx.translateBy(x: 0, y: size.height)
+            ctx.scaleBy(x: 1, y: -1)
             ctx.draw(plate, in: CGRect(origin: .zero, size: size))
+            ctx.restoreGState()
             if pair {
                 paintDual(ctx: ctx, size: size, captions: captions)
             } else {
