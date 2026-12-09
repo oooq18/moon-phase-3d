@@ -103,7 +103,7 @@ vertex StarOut star_vertex(
             : vertexID == 1 ? float2(1.0, -1.0)
             : vertexID == 2 || vertexID == 4 ? float2(1.0, 1.0)
             : float2(-1.0, 1.0);
-        out.position = float4(0.65 + c * 0.08, 0.65 + c * 0.08, 0.0, 1.0);
+        out.position = float4(0.65 + c.x * 0.08, 0.65 + c.y * 0.08, 0.0, 1.0);
         out.uv = c;
         out.color = float3(1.0, 0.0, 0.0);
         out.halo = 0.0;
