@@ -54,8 +54,9 @@ fragment float4 sky_fragment(
     // background, with the point stars removed. Sample it just above level 0
     // so the dust lanes stay crisp without bringing back the 1-pixel Gaia
     // stars that made the old 4K JPEG look like television static.
-    float3 sky = skyMap.sample(skySampler, skyUV, level(0.65)).rgb;
-    float3 color = sky * 0.96;
+    float3 sky = skyMap.sample(skySampler, skyUV, level(0.2)).rgb;
+    sky *= float3(0.94, 0.99, 1.08);
+    float3 color = sky * 1.02;
 
     // A sub-LSB dither keeps the very dark sky from banding on OLED.
     float2 cell = in.position.xy;
@@ -120,7 +121,10 @@ vertex StarOut star_vertex(
 
     out.position = uniforms.viewProjection * float4(world, 1.0);
     out.uv = corner;
-    out.color = star.color.xyz * 1.35;
+    float3 tint = star.color.xyz;
+    float luma = dot(tint, float3(0.299, 0.587, 0.114));
+    tint = max(float3(0.0), mix(float3(luma), tint, 1.55));
+    out.color = tint * 1.6;
     out.halo = star.halo;
     out.flicker = 1.0 + star.twinkle * sin(uniforms.params.x * 1.7 + star.phase);
     return out;
@@ -138,11 +142,11 @@ fragment float4 star_fragment(
     float halo = clamp(in.halo, 0.0, 1.0);
 
     float core = exp(-r * r * 12.0);
-    float wing = exp(-r * r * 3.2) * 0.45 * smoothstep(0.15, 0.85, halo);
-    float veil = exp(-r * r * 1.4) * 0.18 * smoothstep(0.4, 1.0, halo);
+    float wing = exp(-r * r * 3.2) * 0.50 * smoothstep(0.12, 0.8, halo);
+    float veil = exp(-r * r * 1.2) * 0.22 * smoothstep(0.35, 1.0, halo);
 
     float body = core + wing + veil;
-    float alpha = clamp(body * in.flicker * 1.9, 0.0, 1.0);
+    float alpha = clamp(body * in.flicker * 2.1, 0.0, 1.0);
     if (alpha < 0.02) {
         discard_fragment();
     }
