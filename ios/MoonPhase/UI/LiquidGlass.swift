@@ -2,34 +2,71 @@ import SwiftUI
 
 /// One shared glass surface for the whole app. iOS 26 gets real Liquid Glass;
 /// earlier systems keep the same silhouette with a thin material.
+///
+/// Both paths read the system accessibility settings. When Reduce
+/// Transparency is on, the surface turns into a solid night-ink plate rather
+/// than pretending to be glass; Increase Contrast strengthens the rim.
 extension View {
-    @ViewBuilder
     func moonGlass<S: Shape>(
         in shape: S,
         tint: Color? = nil,
         interactive: Bool = false
     ) -> some View {
+        modifier(MoonGlassModifier(shape: shape, tint: tint, interactive: interactive))
+    }
+}
+
+private struct MoonGlassModifier<S: Shape>: ViewModifier {
+    var shape: S
+    var tint: Color?
+    var interactive: Bool
+
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
-            if let tint {
+            if reduceTransparency {
+                solid(content)
+            } else if let tint {
                 if interactive {
-                    self.glassEffect(.regular.tint(tint).interactive(), in: shape)
+                    content.glassEffect(.regular.tint(tint).interactive(), in: shape)
                 } else {
-                    self.glassEffect(.regular.tint(tint), in: shape)
+                    content.glassEffect(.regular.tint(tint), in: shape)
                 }
+            } else if interactive {
+                content.glassEffect(.regular.interactive(), in: shape)
             } else {
-                if interactive {
-                    self.glassEffect(.regular.interactive(), in: shape)
-                } else {
-                    self.glassEffect(.regular, in: shape)
-                }
+                content.glassEffect(.regular, in: shape)
             }
         } else {
-            self
-                .background(.ultraThinMaterial, in: shape)
-                .overlay {
-                    shape.stroke(Color.white.opacity(0.12), lineWidth: 0.6)
-                }
+            if reduceTransparency {
+                solid(content)
+            } else {
+                content
+                    .background(.ultraThinMaterial, in: shape)
+                    .overlay {
+                        shape.stroke(
+                            Color.white.opacity(contrast == .increased ? 0.32 : 0.12),
+                            lineWidth: contrast == .increased ? 1.0 : 0.6
+                        )
+                    }
+            }
         }
+    }
+
+    private func solid(_ content: Content) -> some View {
+        content
+            .background(
+                shape.fill(Color(red: 0.065, green: 0.071, blue: 0.081))
+            )
+            .overlay {
+                shape.stroke(
+                    Color.white.opacity(contrast == .increased ? 0.38 : 0.16),
+                    lineWidth: contrast == .increased ? 1.2 : 0.8
+                )
+            }
     }
 }
 

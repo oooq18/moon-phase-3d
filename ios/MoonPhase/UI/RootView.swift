@@ -32,16 +32,19 @@ struct RootView: View {
                 .ignoresSafeArea()
                 .allowsHitTesting(false)
 
-            VStack(spacing: 0) {
-                header
-                Spacer(minLength: 0)
+            // A real TabView gives us the system Liquid Glass tab bar on
+            // iOS 26, including its response to Reduce Transparency and the
+            // increase-contrast setting. The pages are transparent so the
+            // shared moon scene stays visible behind the bar.
+            TabView(selection: pageBinding) {
+                page(.observe)
+                    .tag(AppPage.observe)
+                page(.dates)
+                    .tag(AppPage.dates)
+                page(.share)
+                    .tag(AppPage.share)
             }
-
-            pageContent
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            tabBar
+            .tint(MoonTheme.ink)
         }
         .background(Color.black)
         .preferredColorScheme(.dark)
@@ -50,6 +53,25 @@ struct RootView: View {
                 store.refreshLiveDates()
             }
         }
+    }
+
+    private var pageBinding: Binding<AppPage> {
+        Binding(
+            get: { store.page },
+            set: { store.selectPage($0) }
+        )
+    }
+
+    private func page(_ page: AppPage) -> some View {
+        VStack(spacing: 0) {
+            header
+            Spacer(minLength: 0)
+            pageContent(for: page)
+                .padding(.horizontal, wide ? 56 : 20)
+                .padding(.bottom, wide ? 16 : 6)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.clear)
     }
 
     private var header: some View {
@@ -65,60 +87,18 @@ struct RootView: View {
     }
 
     @ViewBuilder
-    private var pageContent: some View {
-        Group {
-            switch store.page {
-            case .observe:
-                ObserveView(store: store, wide: wide)
-            case .dates:
-                DatesView(store: store, wide: wide)
-            case .share:
-                ShareView(store: store, wide: wide)
-            }
+    private func pageContent(for page: AppPage) -> some View {
+        switch page {
+        case .observe:
+            ObserveView(store: store, wide: wide)
+        case .dates:
+            DatesView(store: store, wide: wide)
+        case .share:
+            ShareView(store: store, wide: wide)
         }
-        .padding(.horizontal, wide ? 56 : 20)
-        .padding(.bottom, wide ? 18 : 8)
-        .transition(.opacity)
-        .animation(.easeInOut(duration: 0.32), value: store.page)
     }
 
-    private var tabBar: some View {
-        MoonGlassGroup(spacing: 8) {
-            HStack(spacing: 2) {
-                ForEach(AppPage.allCases) { page in
-                    Button {
-                        withAnimation(.spring(response: 0.42, dampingFraction: 0.86)) {
-                            store.selectPage(page)
-                        }
-                    } label: {
-                        VStack(spacing: 3) {
-                            Image(systemName: page.symbol)
-                                .font(.system(size: 17, weight: .regular))
-                            Text(page.title)
-                                .font(.system(size: 10, weight: .medium))
-                                .tracking(1.4)
-                        }
-                        .foregroundStyle(store.page == page ? MoonTheme.ink : MoonTheme.muted)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 46)
-                        .background {
-                            if store.page == page {
-                                RoundedRectangle(cornerRadius: 17, style: .continuous)
-                                    .fill(Color.white.opacity(0.12))
-                            }
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .padding(4)
-            .frame(maxWidth: wide ? 380 : 340)
-            .moonGlass(in: Capsule(), interactive: true)
-        }
-        .padding(.horizontal, 28)
-        .padding(.bottom, 4)
-    }
+
 }
 
 struct VignetteView: View {

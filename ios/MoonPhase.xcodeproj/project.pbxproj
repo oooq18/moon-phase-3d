@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9B8E4D32EA5C761B2D3E4F5A /* starmap_2020_4k.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 8A7F3C21D9E4B650A1C2D3E4 /* starmap_2020_4k.jpg */; };
+		B0D1F2540C7E983D5F607182 /* bright_stars.json in Resources */ = {isa = PBXBuildFile; fileRef = A9C0E143FB6D872C4E5F6071 /* bright_stars.json */; };
 		0131FCFF9FBAF941C58E58B3 /* Astronomy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DC248B9120E4442E972D84A /* Astronomy.swift */; };
 		0487143A341F6463556785FA /* StarField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C77274B80E3453FF25BB943 /* StarField.swift */; };
 		1D0964C69CB3CC09525F2667 /* AppShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EEFC7A630A0E024EFE3D137 /* AppShared.swift */; };
@@ -32,6 +34,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		8A7F3C21D9E4B650A1C2D3E4 /* starmap_2020_4k.jpg */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.jpeg; path = starmap_2020_4k.jpg; sourceTree = "<group>"; };
+		A9C0E143FB6D872C4E5F6071 /* bright_stars.json */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json; path = bright_stars.json; sourceTree = "<group>"; };
 		100E211DD26F351E267A220B /* MoonStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MoonStore.swift; sourceTree = "<group>"; };
 		19155DB7CC4EBB23FB5183A8 /* lroc_color.jpg */ = {isa = PBXFileReference; includeInIndex = 1; path = lroc_color.jpg; sourceTree = "<group>"; };
 		1DC248B9120E4442E972D84A /* Astronomy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Astronomy.swift; sourceTree = "<group>"; };
@@ -125,6 +129,8 @@
 			isa = PBXGroup;
 			children = (
 				C4EACA1953B7093EFF697DDC /* poems.json */,
+				8A7F3C21D9E4B650A1C2D3E4 /* starmap_2020_4k.jpg */,
+				A9C0E143FB6D872C4E5F6071 /* bright_stars.json */,
 				19155DB7CC4EBB23FB5183A8 /* lroc_color.jpg */,
 				CEDAE84C57B7B03B5B9D3E36 /* ldem_bump.png */,
 				4D1D51BA083B2EF3B281BDC4 /* ATTRIBUTION.txt */,
@@ -224,6 +230,8 @@
 			files = (
 				99DF76384F5102569845A932 /* Assets.xcassets in Resources */,
 				C9F0AB2FD81529C6F9ECFA0B /* poems.json in Resources */,
+				9B8E4D32EA5C761B2D3E4F5A /* starmap_2020_4k.jpg in Resources */,
+				B0D1F2540C7E983D5F607182 /* bright_stars.json in Resources */,
 				247E2D32CC9156D366E7D09A /* lroc_color.jpg in Resources */,
 				BE05A6BF0793531E5AC9A9C8 /* ldem_bump.png in Resources */,
 				D50498050B868DB2A47905DC /* ATTRIBUTION.txt in Resources */,
@@ -268,7 +276,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "观月";
@@ -282,7 +290,7 @@
 				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.oooq18.MoonPhase;
 				PRODUCT_NAME = MoonPhase;
 				SDKROOT = iphoneos;
@@ -302,7 +310,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "观月";
@@ -316,7 +324,7 @@
 				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.oooq18.MoonPhase;
 				PRODUCT_NAME = MoonPhase;
 				SDKROOT = iphoneos;

@@ -66,6 +66,8 @@ struct DateCapsule: View {
     var store: MoonStore
     var wide: Bool
 
+    @State private var editing = false
+
     private var atMinimum: Bool {
         Shanghai.iso(store.focusPerson.date) <= "1000-01-01"
     }
@@ -88,7 +90,9 @@ struct DateCapsule: View {
             .disabled(atMinimum)
             .opacity(atMinimum ? 0.22 : 0.72)
 
-            ZStack {
+            Button {
+                editing = true
+            } label: {
                 HStack(spacing: 7) {
                     Image(systemName: "calendar")
                         .font(.system(size: 10, weight: .regular))
@@ -101,21 +105,14 @@ struct DateCapsule: View {
                 .frame(height: 36)
                 .padding(.horizontal, 10)
                 .contentShape(Rectangle())
-
-                DatePicker(
-                    "",
-                    selection: store.dateBinding(for: store.focusIndex),
-                    in: MoonStore.minimumDate...MoonStore.maximumDate,
-                    displayedComponents: .date
-                )
-                .datePickerStyle(.compact)
-                .labelsHidden()
-                .environment(\.timeZone, Shanghai.timeZone)
-                .environment(\.calendar, Shanghai.calendar)
-                .environment(\.locale, Locale(identifier: "zh_Hans_CN"))
-                .opacity(0.025)
-                .frame(width: 150, height: 36)
-                .clipped()
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("选择日期")
+            .accessibilityValue(Shanghai.iso(store.focusPerson.date))
+            .sheet(isPresented: $editing) {
+                MoonDatePickerSheet(store: store, index: store.focusIndex)
+                    .presentationDetents([.height(420)])
+                    .presentationDragIndicator(.visible)
             }
 
             Button {

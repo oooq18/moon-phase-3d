@@ -22,6 +22,15 @@ SECOND_MOON = "2026-10-26"
 CAPTURES = (
     ("observe", {"MOON_START_PAGE": "observe", "MOON_START_DATE": FULL_MOON}, 9),
     ("dates", {"MOON_START_PAGE": "dates", "MOON_START_DATE": FULL_MOON}, 9),
+    (
+        "dates-picker",
+        {
+            "MOON_START_PAGE": "dates",
+            "MOON_START_DATE": FULL_MOON,
+            "MOON_DATE_SHEET": "1",
+        },
+        6,
+    ),
     ("share", {"MOON_START_PAGE": "share", "MOON_START_DATE": FULL_MOON}, 20),
     (
         "dates-dual",
@@ -140,7 +149,7 @@ def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
            check=False)
     simctl("ui", udid, "appearance", "dark", check=False)
 
-    # The first launch builds the 45k-star field and compiles Metal shaders.
+    # The first launch loads the star catalogue and compiles Metal shaders.
     # On CI iPads that can take tens of seconds, so warm up before capturing.
     warmup = os.environ.copy()
     warmup["SIMCTL_CHILD_MOON_START_PAGE"] = "observe"
@@ -196,7 +205,7 @@ def main() -> None:
 
         ipad = create_device("MoonPhase iPad", ipad_type, runtime)
         devices.append(ipad)
-        capture(ipad, "ipad", args.app, args.out, CAPTURES[:3])
+        capture(ipad, "ipad", args.app, args.out, CAPTURES[:2] + CAPTURES[3:4])
     finally:
         for udid in devices:
             simctl("delete", udid, check=False)

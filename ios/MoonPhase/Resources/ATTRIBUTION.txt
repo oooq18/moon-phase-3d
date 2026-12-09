@@ -20,3 +20,20 @@ Credit
   Lunar Reconnaissance Orbiter Camera (LROC), Arizona State University.
   Lunar Orbiter Laser Altimeter (LOLA).
   U.S. Government work, public domain. NASA does not endorse this project.
+
+
+Deep Star Maps 2020 — SVS-4851
+https://svs.gsfc.nasa.gov/4851
+  Source plate: starmap_2020_4k.png (4096×2048 equirectangular, all-sky)
+  In this repo: starmap_2020_4k.jpg (4096×2048, 8-bit JPEG, quality 92)
+  NASA / Goddard Space Flight Center Scientific Visualization Studio.
+  U.S. Government work, public domain. NASA does not endorse this project.
+  The plate is sampled directly; no nebula or galaxy structure is generated.
+
+Bright star catalogue
+  HYG Database v3.8, David Nash / Astronexus
+  https://github.com/astronexus/HYG-Database
+  Licensed under Creative Commons Attribution-ShareAlike 2.5.
+  In this repo: bright_stars.json — stars with magnitude ≤ 6.5, reduced to
+  right ascension (hours), declination (degrees), magnitude and B−V colour
+  index. The derived JSON is shared under the same CC BY-SA 2.5 licence.

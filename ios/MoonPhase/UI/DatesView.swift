@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 
 struct DatesView: View {
@@ -33,6 +34,13 @@ struct DatesView: View {
         .offset(y: appeared ? 0 : 12)
         .onAppear {
             withAnimation(.easeOut(duration: 0.6)) { appeared = true }
+            #if DEBUG
+            if ProcessInfo.processInfo.environment["MOON_DATE_SHEET"] == "1" {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
+                    editing = true
+                }
+            }
+            #endif
         }
         .onDisappear { appeared = false }
         .animation(.easeInOut(duration: 0.3), value: store.mode)
@@ -178,8 +186,13 @@ struct PersonDatePill: View {
     var index: Int
     var wide: Bool
 
+    @State private var editing = false
+
     var body: some View {
-        ZStack {
+        Button {
+            store.selectPerson(index)
+            editing = true
+        } label: {
             HStack(spacing: 5) {
                 Image(systemName: "calendar")
                     .font(.system(size: 9, weight: .regular))
@@ -193,26 +206,99 @@ struct PersonDatePill: View {
             .frame(height: 32)
             .background(Capsule().fill(Color.white.opacity(0.06)))
             .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("选择日期")
+        .accessibilityValue(Shanghai.iso(store.people[index].date))
+        .sheet(isPresented: $editing) {
+            MoonDatePickerSheet(store: store, index: index)
+                .presentationDetents([.height(420)])
+                .presentationDragIndicator(.visible)
+        }
+    }
+}
+
+/// A real, visible date editor. The old pills buried a 2.5%-opacity
+/// DatePicker under the label, which made the calendar effectively
+/// unreachable; a sheet also gives the year wheel room to breathe.
+struct MoonDatePickerSheet: View {
+    var store: MoonStore
+    var index: Int
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var draft: Date
+
+    init(store: MoonStore, index: Int) {
+        self.store = store
+        self.index = index
+        _draft = State(initialValue: store.people[index].date)
+    }
+
+    private var title: String {
+        let name = store.people[index].name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return name.isEmpty ? "选择日期" : "\(name)的日期"
+    }
+
+    var body: some View {
+        VStack(spacing: 14) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(MoonTheme.serif(22))
+                        .tracking(2)
+                        .foregroundStyle(MoonTheme.ink)
+                    Text(Shanghai.iso(draft))
+                        .font(MoonTheme.mono(12))
+                        .foregroundStyle(MoonTheme.muted)
+                        .monospacedDigit()
+                }
+                Spacer()
+                Button("今天") {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        draft = Date()
+                    }
+                }
+                .font(MoonTheme.sans(13))
+                .foregroundStyle(MoonTheme.muted)
+                .buttonStyle(.plain)
+            }
 
             DatePicker(
-                "",
-                selection: store.dateBinding(for: index),
+                "日期",
+                selection: $draft,
                 in: MoonStore.minimumDate...MoonStore.maximumDate,
                 displayedComponents: .date
             )
-            .datePickerStyle(.compact)
+            .datePickerStyle(.wheel)
             .labelsHidden()
             .environment(\.timeZone, Shanghai.timeZone)
             .environment(\.calendar, Shanghai.calendar)
             .environment(\.locale, Locale(identifier: "zh_Hans_CN"))
-            .opacity(0.025)
-            .frame(width: 130, height: 32)
+            .frame(maxWidth: .infinity)
             .clipped()
-        }
-        .simultaneousGesture(
-            TapGesture().onEnded {
-                store.selectPerson(index)
+
+            HStack(spacing: 12) {
+                Button("取消") { dismiss() }
+                    .font(MoonTheme.sans(14))
+                    .foregroundStyle(MoonTheme.muted)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 42)
+                    .moonGlass(in: Capsule(), interactive: true)
+
+                Button("完成") {
+                    store.setDate(draft, for: index)
+                    dismiss()
+                }
+                .font(MoonTheme.sans(14, weight: .medium))
+                .foregroundStyle(MoonTheme.ink)
+                .frame(maxWidth: .infinity)
+                .frame(height: 42)
+                .moonGlass(in: Capsule(), interactive: true)
             }
-        )
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, 26)
+        .padding(.bottom, 18)
+        .presentationBackground(Color(red: 0.075, green: 0.08, blue: 0.092))
     }
 }

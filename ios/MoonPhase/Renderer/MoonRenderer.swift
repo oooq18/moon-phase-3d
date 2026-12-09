@@ -24,13 +24,13 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
     private let pipelines: Pipelines
     private let colorTexture: MTLTexture
     private let bumpTexture: MTLTexture
+    private let skyTexture: MTLTexture
     private let moonSampler: MTLSamplerState
     private let sphereVertexBuffer: MTLBuffer
     private let sphereIndexBuffer: MTLBuffer
     private let sphereIndexCount: Int
     private let starBuffer: MTLBuffer
     private let starCount: Int
-    let bandDirection: SIMD3<Float>
 
     private struct Pipelines {
         var sky: MTLRenderPipelineState
@@ -93,13 +93,13 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
         self.pipelines = pipelines
         self.colorTexture = resources.colorTexture
         self.bumpTexture = resources.bumpTexture
+        self.skyTexture = resources.skyTexture
         self.moonSampler = resources.sampler
         self.sphereVertexBuffer = resources.vertexBuffer
         self.sphereIndexBuffer = resources.indexBuffer
         self.sphereIndexCount = resources.indexCount
         self.starBuffer = resources.starBuffer
         self.starCount = resources.starCount
-        self.bandDirection = resources.band
 
         super.init()
 
@@ -139,13 +139,13 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
         self.pipelines = pipelines
         self.colorTexture = resources.colorTexture
         self.bumpTexture = resources.bumpTexture
+        self.skyTexture = resources.skyTexture
         self.moonSampler = resources.sampler
         self.sphereVertexBuffer = resources.vertexBuffer
         self.sphereIndexBuffer = resources.indexBuffer
         self.sphereIndexCount = resources.indexCount
         self.starBuffer = resources.starBuffer
         self.starCount = resources.starCount
-        self.bandDirection = resources.band
         revealStart = CACurrentMediaTime()
         lastFrameTime = revealStart
         super.init()
@@ -248,7 +248,6 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
 
         var skyUniforms = SkyUniforms(
             worldToSky: worldToSky,
-            bandDir: SIMD4<Float>(bandDirection.x, bandDirection.y, bandDirection.z, 0),
             params: SIMD4<Float>(Float(reveal), Float(now), aspect, tanHalf)
         )
         var viewport = SIMD2<Float>(Float(drawableSize.width), Float(drawableSize.height))
@@ -257,6 +256,8 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
         encoder.setRenderPipelineState(pipelines.sky)
         encoder.setFragmentBytes(&skyUniforms, length: MemoryLayout<SkyUniforms>.stride, index: 0)
         encoder.setFragmentBytes(&viewport, length: MemoryLayout<SIMD2<Float>>.stride, index: 1)
+        encoder.setFragmentTexture(skyTexture, index: 0)
+        encoder.setFragmentSamplerState(moonSampler, index: 0)
         encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
 
         let layout = layoutFor(
@@ -538,7 +539,6 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
         let skyToWorld = skyRotation(angle: skyAngleRadians)
         var skyUniforms = SkyUniforms(
             worldToSky: skyToWorld.inverse,
-            bandDir: SIMD4<Float>(bandDirection.x, bandDirection.y, bandDirection.z, 0),
             params: SIMD4<Float>(reveal, 0, aspect, tanHalf)
         )
         var viewport = SIMD2<Float>(Float(width), Float(height))
@@ -551,6 +551,8 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
         encoder.setRenderPipelineState(pipelines.sky)
         encoder.setFragmentBytes(&skyUniforms, length: MemoryLayout<SkyUniforms>.stride, index: 0)
         encoder.setFragmentBytes(&viewport, length: MemoryLayout<SIMD2<Float>>.stride, index: 1)
+        encoder.setFragmentTexture(skyTexture, index: 0)
+        encoder.setFragmentSamplerState(moonSampler, index: 0)
         encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
 
         let viewProjection = makeProjection(aspect: aspect, cameraZ: distance)
@@ -646,13 +648,13 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
     private struct RenderResources {
         var colorTexture: MTLTexture
         var bumpTexture: MTLTexture
+        var skyTexture: MTLTexture
         var sampler: MTLSamplerState
         var vertexBuffer: MTLBuffer
         var indexBuffer: MTLBuffer
         var indexCount: Int
         var starBuffer: MTLBuffer
         var starCount: Int
-        var band: SIMD3<Float>
     }
 
     private static func makeResources(device: MTLDevice) -> RenderResources? {
@@ -670,6 +672,12 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
             name: "ldem_bump",
             extension: "png",
             srgb: false
+        )
+        let skyTexture = loadTexture(
+            device: device,
+            name: "starmap_2020_4k",
+            extension: "jpg",
+            srgb: true
         )
 
         let samplerDescriptor = MTLSamplerDescriptor()
@@ -693,23 +701,23 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
             options: .storageModeShared
         ) else { return nil }
 
-        let field = StarFieldBuilder.make(seed: 0x9E37_79B9_7F4A_7C15)
+        let stars = StarFieldBuilder.make()
         guard let starBuffer = device.makeBuffer(
-            bytes: field.vertices,
-            length: MemoryLayout<StarVertex>.stride * field.vertices.count,
+            bytes: stars,
+            length: MemoryLayout<StarVertex>.stride * stars.count,
             options: .storageModeShared
         ) else { return nil }
 
         return RenderResources(
             colorTexture: colorTexture,
             bumpTexture: bumpTexture,
+            skyTexture: skyTexture,
             sampler: sampler,
             vertexBuffer: vertexBuffer,
             indexBuffer: indexBuffer,
             indexCount: mesh.indices.count,
             starBuffer: starBuffer,
-            starCount: field.vertices.count,
-            band: field.band
+            starCount: stars.count
         )
     }
 
@@ -869,7 +877,6 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
 
 struct SkyUniforms {
     var worldToSky: simd_float4x4
-    var bandDir: SIMD4<Float>
     var params: SIMD4<Float>
 }
 

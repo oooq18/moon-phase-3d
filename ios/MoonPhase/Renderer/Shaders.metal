@@ -1,55 +1,10 @@
 #include <metal_stdlib>
 using namespace metal;
 
-// MARK: - Shared
-
-float hash21(float2 p) {
-    float3 p3 = fract(float3(p.x, p.y, p.x) * 0.1031);
-    p3 += dot(p3, p3.yzx + 33.33);
-    return fract((p3.x + p3.y) * p3.z);
-}
-
-float noise2(float2 p) {
-    float2 i = floor(p);
-    float2 f = fract(p);
-    float a = hash21(i);
-    float b = hash21(i + float2(1.0, 0.0));
-    float c = hash21(i + float2(0.0, 1.0));
-    float d = hash21(i + float2(1.0, 1.0));
-    float2 u = f * f * (3.0 - 2.0 * f);
-    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
-}
-
-float hash31(float3 p) {
-    p = fract(p * 0.1031);
-    p += dot(p, p.zyx + 33.33);
-    return fract((p.x + p.y) * p.z);
-}
-
-float noise3(float3 p) {
-    float3 i = floor(p);
-    float3 f = fract(p);
-    f = f * f * (3.0 - 2.0 * f);
-    float n000 = hash31(i);
-    float n100 = hash31(i + float3(1.0, 0.0, 0.0));
-    float n010 = hash31(i + float3(0.0, 1.0, 0.0));
-    float n110 = hash31(i + float3(1.0, 1.0, 0.0));
-    float n001 = hash31(i + float3(0.0, 0.0, 1.0));
-    float n101 = hash31(i + float3(1.0, 0.0, 1.0));
-    float n011 = hash31(i + float3(0.0, 1.0, 1.0));
-    float n111 = hash31(i + float3(1.0, 1.0, 1.0));
-    return mix(
-        mix(mix(n000, n100, f.x), mix(n010, n110, f.x), f.y),
-        mix(mix(n001, n101, f.x), mix(n011, n111, f.x), f.y),
-        f.z
-    );
-}
-
 // MARK: - Sky
 
 struct SkyUniforms {
     float4x4 worldToSky;
-    float4 bandDir;
     float4 params; // fade, time, aspect, tanHalf
 };
 
@@ -68,10 +23,16 @@ vertex SkyOut sky_vertex(uint vertexID [[vertex_id]]) {
     return out;
 }
 
+// NASA SVS "Deep Star Maps 2020" is an equirectangular all-sky plate.
+// The longitude convention is u = 0.5 - atan2(z, x) / 2pi, and the image
+// must not be mirrored, otherwise the Milky Way runs through the wrong
+// constellations.
 fragment float4 sky_fragment(
     SkyOut in [[stage_in]],
     constant SkyUniforms &uniforms [[buffer(0)]],
-    constant float2 &viewport [[buffer(1)]]
+    constant float2 &viewport [[buffer(1)]],
+    texture2d<float> skyMap [[texture(0)]],
+    sampler skySampler [[sampler(0)]]
 ) {
     float2 uv = in.position.xy / viewport;
     float2 ndc = float2(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0);
@@ -82,30 +43,17 @@ fragment float4 sky_fragment(
     ));
     float3 dir = normalize((uniforms.worldToSky * float4(ray, 0.0)).xyz);
 
-    float3 band = normalize(uniforms.bandDir.xyz);
-    float lat = dot(dir, band);
-    float ribbon = exp(-lat * lat * 42.0);
-    float shoulder = exp(-lat * lat * 11.0);
-    float clumps = noise3(dir * 3.2);
-    float fine = noise3(dir * 8.2 + 3.0);
-    float grain = noise3(dir * 15.0 + 1.7);
-    float clouds = smoothstep(0.18, 0.8, clumps);
-    float dust = smoothstep(0.7, 0.24, fine);
-    float knots = smoothstep(0.58, 0.9, grain);
-    float bandAmount = ribbon * 0.85 + shoulder * 0.32;
-    float alpha = bandAmount * clouds * (0.2 + 0.8 * dust) * (0.05 + 0.04 * knots) * uniforms.params.x;
+    float2 skyUV = float2(
+        0.5 - atan2(dir.z, dir.x) / 6.28318530718,
+        0.5 - asin(clamp(dir.y, -1.0, 1.0)) / 3.14159265359
+    );
+    skyUV.x -= floor(skyUV.x);
 
-    float up = smoothstep(-0.2, 0.15, dir.y);
-    float horizon = up * (1.0 - smoothstep(0.0, 0.5, dir.y));
-    alpha += horizon * 0.025 * uniforms.params.x;
-
-    float3 cool = float3(0.42, 0.52, 0.76);
-    float3 warm = float3(0.78, 0.66, 0.5);
-    float3 horizonColor = float3(0.55, 0.45, 0.3);
-    float3 color = mix(cool, warm, clamp(ribbon * (0.3 + 0.7 * dust), 0.0, 1.0));
-    color = mix(color, horizonColor, horizon);
-
-    return float4(color * alpha, 1.0);
+    float3 sky = skyMap.sample(skySampler, skyUV).rgb;
+    // Lift the real dust lanes out of the JPEG's black point without
+    // inventing structure that is not in the plate.
+    float3 color = max(float3(0.0), sky - 0.004) * 1.55;
+    return float4(color * uniforms.params.x, 1.0);
 }
 
 // MARK: - Stars
@@ -141,18 +89,7 @@ vertex StarOut star_vertex(
     constant StarUniforms &uniforms [[buffer(1)]]
 ) {
     StarVertex star = stars[vertexID];
-    // Near and far shells take different shares of the date angle, so the
-    // close stars slip against the far dust as the sky turns.
-    float parallax = 1.35 - 0.63 * clamp(star.depth, 0.0, 1.0);
-    float shellAngle = uniforms.camera.w * (parallax - 1.0);
-    float shellCos = cos(shellAngle);
-    float shellSin = sin(shellAngle);
-    float3 p = star.position.xyz;
-    float3 turned = float3(
-        p.x * shellCos + p.z * shellSin,
-        p.y,
-        -p.x * shellSin + p.z * shellCos
-    );
+    float3 turned = star.position.xyz;
     float4 world = uniforms.skyToWorld * float4(turned, 1.0);
     StarOut out;
     out.position = uniforms.viewProjection * world;
@@ -190,31 +127,17 @@ fragment float4 star_fragment(
     float r = sqrt(r2) * 2.0;
     float halo = clamp(in.halo, 0.0, 1.0);
 
-    float core = exp(-r * r * mix(22.0, 9.0, halo));
-    float wing = exp(-r * r * 4.5) * smoothstep(0.3, 0.8, halo);
-    float veil = exp(-r * r * 1.8) * smoothstep(0.55, 1.0, halo);
+    float core = exp(-r * r * 18.0);
+    float wing = exp(-r * r * 4.0) * 0.35 * smoothstep(0.2, 0.9, halo);
+    float veil = exp(-r * r * 1.6) * 0.10 * smoothstep(0.5, 1.0, halo);
 
-    float u = abs(p.x);
-    float v = abs(p.y);
-    float crossSpike = exp(-v * 110.0) * exp(-u * 4.5)
-        + exp(-u * 110.0) * exp(-v * 4.5);
-    float2 diagonal = float2((p.x + p.y) * 0.7071, (p.x - p.y) * 0.7071);
-    float du = abs(diagonal.x);
-    float dv = abs(diagonal.y);
-    float diagonalSpike = exp(-dv * 140.0) * exp(-du * 6.5)
-        + exp(-du * 140.0) * exp(-dv * 6.5);
-    float spikeGate = smoothstep(0.05, 0.6, halo);
-    float spikes = crossSpike * spikeGate * 0.6
-        + diagonalSpike * spikeGate * spikeGate * 0.22;
-
-    float body = core + wing * 0.25 + veil * 0.08 + spikes;
+    float body = core + wing + veil;
     float alpha = clamp(body * in.flicker, 0.0, 1.0);
     if (alpha < 0.02) {
         discard_fragment();
     }
 
-    float3 color = in.color * (1.0 + veil * 0.12);
-    color = mix(color, color * float3(0.84, 0.92, 1.10), veil * 0.55);
+    float3 color = in.color * (1.0 + veil * 0.10);
     return float4(color, alpha);
 }
 

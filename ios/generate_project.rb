@@ -52,7 +52,7 @@ target.add_file_references(refs)
 assets = app_group.new_file('Assets.xcassets')
 target.add_resources([assets])
 
-%w[poems.json lroc_color.jpg ldem_bump.png ATTRIBUTION.txt].each do |name|
+%w[poems.json starmap_2020_4k.jpg bright_stars.json lroc_color.jpg ldem_bump.png ATTRIBUTION.txt].each do |name|
   target.add_resources([resources.new_file(name)])
 end
 
@@ -68,8 +68,8 @@ target.build_configurations.each do |config|
   settings = config.build_settings
   settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.oooq18.MoonPhase'
   settings['PRODUCT_NAME'] = 'MoonPhase'
-  settings['MARKETING_VERSION'] = '1.0.0'
-  settings['CURRENT_PROJECT_VERSION'] = '1'
+  settings['MARKETING_VERSION'] = '1.1.0'
+  settings['CURRENT_PROJECT_VERSION'] = '2'
   settings['TARGETED_DEVICE_FAMILY'] = '1,2'
   settings['SUPPORTED_PLATFORMS'] = 'iphoneos iphonesimulator'
   settings['SWIFT_VERSION'] = '5.0'
