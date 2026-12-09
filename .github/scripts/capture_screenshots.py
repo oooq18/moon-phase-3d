@@ -1,17 +1,49 @@
 #!/usr/bin/env python3
-"""Boot two simulators, launch 观月 on each page, and save screenshots."""
+"""Boot simulators, launch 观月 on each page, and save screenshots."""
 
 from __future__ import annotations
 
 import argparse
+import glob
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
 
 BUNDLE_ID = "com.oooq18.MoonPhase"
-PAGES = ("observe", "dates", "share")
+
+# A Mid-Autumn full moon makes the demo plates readable and exercises the
+# festival line. The second date is the following full moon for the dual page.
+FULL_MOON = "2026-09-25"
+SECOND_MOON = "2026-10-26"
+
+CAPTURES = (
+    ("observe", {"MOON_START_PAGE": "observe", "MOON_START_DATE": FULL_MOON}, 9),
+    ("dates", {"MOON_START_PAGE": "dates", "MOON_START_DATE": FULL_MOON}, 9),
+    ("share", {"MOON_START_PAGE": "share", "MOON_START_DATE": FULL_MOON}, 20),
+    (
+        "dates-dual",
+        {
+            "MOON_START_PAGE": "dates",
+            "MOON_START_MODE": "dual",
+            "MOON_START_DATE": FULL_MOON,
+            "MOON_SECOND_DATE": SECOND_MOON,
+        },
+        10,
+    ),
+    (
+        "share-dual",
+        {
+            "MOON_START_PAGE": "share",
+            "MOON_START_MODE": "dual",
+            "MOON_START_DATE": FULL_MOON,
+            "MOON_SECOND_DATE": SECOND_MOON,
+        },
+        26,
+    ),
+)
 
 
 def simctl(*args: str, check: bool = True, env: dict | None = None) -> subprocess.CompletedProcess:
@@ -29,12 +61,12 @@ def simctl(*args: str, check: bool = True, env: dict | None = None) -> subproces
 
 
 def simctl_json(*args: str) -> dict:
-    output = subprocess.check_output(["xcrun", "simctl", *args], text=True)
+    output = subprocess.check_output(["xcrun", "simctl", "list", "-j", *args], text=True)
     return json.loads(output)
 
 
 def newest_ios_runtime() -> str:
-    runtimes = simctl_json("list", "-j", "runtimes")["runtimes"]
+    runtimes = simctl_json("runtimes")["runtimes"]
     available = [
         item
         for item in runtimes
@@ -51,7 +83,7 @@ def newest_ios_runtime() -> str:
 
 
 def pick_device_type(preferred: list[str], fallback_prefix: str, exclude: tuple[str, ...]) -> str:
-    device_types = simctl_json("list", "-j", "devicetypes")["devicetypes"]
+    device_types = simctl_json("devicetypes")["devicetypes"]
     by_name = {item["name"]: item["identifier"] for item in device_types}
     for name in preferred:
         if name in by_name:
@@ -79,7 +111,21 @@ def boot(udid: str) -> None:
     simctl("bootstatus", udid, "-b")
 
 
-def capture(udid: str, label: str, app: str, out_dir: str) -> None:
+def collect_poster(udid: str, label: str, out_dir: str, suffix: str) -> None:
+    container = simctl("get_app_container", udid, BUNDLE_ID, "data").stdout.strip()
+    files = sorted(
+        glob.glob(os.path.join(container, "tmp", "moon-*.png")),
+        key=os.path.getmtime,
+    )
+    if not files:
+        print(f"no poster found for {label}-{suffix}", flush=True)
+        return
+    destination = os.path.join(out_dir, f"{label}-poster-{suffix}.png")
+    shutil.copyfile(files[-1], destination)
+    print(f"saved {destination} ({os.path.getsize(destination) // 1024} KB)", flush=True)
+
+
+def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
     boot(udid)
     simctl("install", udid, app)
     simctl("status_bar", udid, "override",
@@ -94,16 +140,18 @@ def capture(udid: str, label: str, app: str, out_dir: str) -> None:
            check=False)
     simctl("ui", udid, "appearance", "dark", check=False)
 
-    for page in PAGES:
+    for name, variables, wait in captures:
         simctl("terminate", udid, BUNDLE_ID, check=False)
         environment = os.environ.copy()
-        environment["SIMCTL_CHILD_MOON_START_PAGE"] = page
+        for key, value in variables.items():
+            environment["SIMCTL_CHILD_" + key] = value
         simctl("launch", udid, BUNDLE_ID, env=environment, check=False)
-        wait = 18 if page == "share" else 9
         time.sleep(wait)
-        path = os.path.join(out_dir, f"{label}-{page}.png")
+        path = os.path.join(out_dir, f"{label}-{name}.png")
         simctl("io", udid, "screenshot", path)
         print(f"saved {path}", flush=True)
+        if name.startswith("share"):
+            collect_poster(udid, label, out_dir, "dual" if "dual" in name else "single")
 
     simctl("terminate", udid, BUNDLE_ID, check=False)
     simctl("shutdown", udid, check=False)
@@ -136,11 +184,11 @@ def main() -> None:
     try:
         phone = create_device("MoonPhase iPhone", phone_type, runtime)
         devices.append(phone)
-        capture(phone, "iphone", args.app, args.out)
+        capture(phone, "iphone", args.app, args.out, CAPTURES)
 
         ipad = create_device("MoonPhase iPad", ipad_type, runtime)
         devices.append(ipad)
-        capture(ipad, "ipad", args.app, args.out)
+        capture(ipad, "ipad", args.app, args.out, CAPTURES[:3])
     finally:
         for udid in devices:
             simctl("delete", udid, check=False)

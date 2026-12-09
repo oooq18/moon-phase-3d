@@ -129,6 +129,11 @@ final class MoonStore {
            let date = Shanghai.date(year: parts.year, month: parts.month, day: parts.day, hour: 12) {
             setDate(date, for: 0)
         }
+        if let raw = environment["MOON_SECOND_DATE"],
+           let parts = Shanghai.parseISO(raw),
+           let date = Shanghai.date(year: parts.year, month: parts.month, day: parts.day, hour: 12) {
+            setDate(date, for: 1)
+        }
     }
 #endif
 
