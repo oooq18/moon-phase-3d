@@ -89,9 +89,9 @@ enum PosterComposer {
         let showPhase = !phase.isEmpty && phase != "—" && phase != "无法计算"
 
         var stack: [TextLine] = []
-        if !caption.poemAuthor.isEmpty {
+        if let author = caption.poemAuthor, !author.isEmpty {
             stack.append(TextLine(
-                text: caption.poemAuthor,
+                text: author,
                 size: authorSize,
                 font: UIFont.systemFont(ofSize: authorSize, weight: .regular),
                 fontKind: .sans,
@@ -429,7 +429,7 @@ enum PosterComposer {
             startX = x
         }
         attributed.draw(
-            in: CGRect(
+            with: CGRect(
                 x: startX,
                 y: baseline - font.ascender,
                 width: measured.width + 12,
