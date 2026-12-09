@@ -179,7 +179,7 @@ def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
     # On CI iPads that can take tens of seconds, so warm up before capturing.
     warmup = os.environ.copy()
     warmup["SIMCTL_CHILD_MOON_START_PAGE"] = "observe"
-    simctl("launch", udid, BUNDLE_ID, env=warmup, check=False)
+    simctl("launch", "--terminate-running-process", udid, BUNDLE_ID, env=warmup, check=False)
     time.sleep(20)
     print("warmup done", flush=True)
     terminate(udid)
@@ -189,7 +189,7 @@ def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
         environment = os.environ.copy()
         for key, value in variables.items():
             environment["SIMCTL_CHILD_" + key] = value
-        simctl("launch", udid, BUNDLE_ID, env=environment, check=False)
+        simctl("launch", "--terminate-running-process", udid, BUNDLE_ID, env=environment, check=False)
         time.sleep(wait)
         path = os.path.join(out_dir, f"{label}-{name}.png")
         simctl("io", udid, "screenshot", path)
@@ -209,7 +209,7 @@ def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
         environment["SIMCTL_CHILD_MOON_START_PAGE"] = "dates"
         environment["SIMCTL_CHILD_MOON_START_DATE"] = FULL_MOON
         environment["SIMCTL_CHILD_MOON_REDUCE_TRANSPARENCY"] = "1"
-        simctl("launch", udid, BUNDLE_ID, env=environment, check=False)
+        simctl("launch", "--terminate-running-process", udid, BUNDLE_ID, env=environment, check=False)
         time.sleep(9)
         path = os.path.join(out_dir, "iphone-dates-reduce-transparency.png")
         simctl("io", udid, "screenshot", path)
