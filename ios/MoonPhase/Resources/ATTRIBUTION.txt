@@ -24,11 +24,15 @@ Credit
 
 Deep Star Maps 2020 — SVS-4851
 https://svs.gsfc.nasa.gov/4851
-  Source plate: starmap_2020_4k.png (4096×2048 equirectangular, all-sky)
-  In this repo: starmap_2020_4k.jpg (4096×2048, 8-bit JPEG, quality 92)
+  Source plate: milkyway_2020_4k.exr (4096×2048 linear OpenEXR)
+  Direct URL:  https://svs.gsfc.nasa.gov/vis/a000000/a004800/a004851/milkyway_2020_4k.exr
+  In this repo: starmap_2020_4k.jpg (4096×2048, 8-bit JPEG, quality 90)
+  This is the "Milky Way background" variant, which omits the bright
+  Hipparcos/Tycho stars. The linear EXR was softened slightly to remove
+  the remaining one-pixel Gaia stars, then tone-mapped with a black point
+  and warm colour balance. No nebula or galaxy structure is generated.
   NASA / Goddard Space Flight Center Scientific Visualization Studio.
   U.S. Government work, public domain. NASA does not endorse this project.
-  The plate is sampled directly; no nebula or galaxy structure is generated.
 
 Bright star catalogue
   HYG Database v3.8, David Nash / Astronexus

@@ -49,11 +49,19 @@ fragment float4 sky_fragment(
     );
     skyUV.x -= floor(skyUV.x);
 
-    float3 sky = skyMap.sample(skySampler, skyUV).rgb;
-    // Lift the real dust lanes out of the JPEG's black point without
-    // inventing structure that is not in the plate.
-    float3 color = max(float3(0.0), sky - 0.004) * 1.55;
-    return float4(color * uniforms.params.x, 1.0);
+    // The plate is a tone-mapped version of NASA's linear EXR Milky Way
+    // background, with the point stars removed. Sample it just above level 0
+    // so the dust lanes stay crisp without bringing back the 1-pixel Gaia
+    // stars that made the old 4K JPEG look like television static.
+    float3 sky = skyMap.sample(skySampler, skyUV, level(0.65)).rgb;
+    float3 color = sky * 0.96;
+
+    // A sub-LSB dither keeps the very dark sky from banding on OLED.
+    float2 cell = in.position.xy;
+    float dither = fract(sin(dot(cell, float2(12.9898, 78.233))) * 43758.5453);
+    color += (dither - 0.5) / 255.0;
+
+    return float4(max(color, float3(0.0)) * uniforms.params.x, 1.0);
 }
 
 // MARK: - Stars

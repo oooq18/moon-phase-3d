@@ -120,6 +120,19 @@ def boot(udid: str) -> None:
     simctl("bootstatus", udid, "-b")
 
 
+
+def set_reduce_transparency(udid: str, enabled: bool) -> None:
+    """Toggle the simulator's Reduce Transparency accessibility setting."""
+    value = "YES" if enabled else "NO"
+    simctl(
+        "spawn", udid, "defaults", "write", "com.apple.Accessibility",
+        "ReduceTransparencyEnabled", "-bool", value, check=False,
+    )
+    simctl(
+        "spawn", udid, "notifyutil", "-p",
+        "com.apple.accessibility.reduceTransparencyStatusDidChange", check=False,
+    )
+
 def collect_poster(udid: str, label: str, out_dir: str, suffix: str) -> None:
     container = simctl("get_app_container", udid, BUNDLE_ID, "data").stdout.strip()
     files = sorted(
@@ -169,6 +182,22 @@ def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
         print(f"saved {path}", flush=True)
         if name.startswith("share"):
             collect_poster(udid, label, out_dir, "dual" if "dual" in name else "single")
+
+    # One extra phone capture with the system Reduce Transparency switch on.
+    # This proves the custom cards and the native tab bar both fall back to
+    # solid surfaces instead of keeping a fake glass look.
+    if label == "iphone":
+        set_reduce_transparency(udid, True)
+        simctl("terminate", udid, BUNDLE_ID, check=False)
+        environment = os.environ.copy()
+        environment["SIMCTL_CHILD_MOON_START_PAGE"] = "observe"
+        environment["SIMCTL_CHILD_MOON_START_DATE"] = FULL_MOON
+        simctl("launch", udid, BUNDLE_ID, env=environment, check=False)
+        time.sleep(9)
+        path = os.path.join(out_dir, "iphone-observe-reduce-transparency.png")
+        simctl("io", udid, "screenshot", path)
+        print(f"saved {path}", flush=True)
+        set_reduce_transparency(udid, False)
 
     simctl("terminate", udid, BUNDLE_ID, check=False)
     simctl("shutdown", udid, check=False)
