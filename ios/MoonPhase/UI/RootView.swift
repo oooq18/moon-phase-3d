@@ -38,11 +38,17 @@ struct RootView: View {
             // shared moon scene stays visible behind the bar.
             TabView(selection: pageBinding) {
                 page(.observe)
+                    .tabItem { Label(AppPage.observe.title, systemImage: AppPage.observe.symbol) }
                     .tag(AppPage.observe)
+                    .containerBackground(Color.clear, for: .tabView)
                 page(.dates)
+                    .tabItem { Label(AppPage.dates.title, systemImage: AppPage.dates.symbol) }
                     .tag(AppPage.dates)
+                    .containerBackground(Color.clear, for: .tabView)
                 page(.share)
+                    .tabItem { Label(AppPage.share.title, systemImage: AppPage.share.symbol) }
                     .tag(AppPage.share)
+                    .containerBackground(Color.clear, for: .tabView)
             }
             .tint(MoonTheme.ink)
         }
