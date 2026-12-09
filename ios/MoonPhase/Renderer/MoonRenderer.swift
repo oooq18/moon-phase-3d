@@ -282,6 +282,12 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
             ),
             camera: SIMD4<Float>(0, 0, layout.distance, Float(skyAngle))
         )
+        encoder.setDepthStencilState(depthAlways)
+        encoder.setRenderPipelineState(pipelines.stars)
+        encoder.setVertexBuffer(starBuffer, offset: 0, index: 0)
+        encoder.setVertexBytes(&starUniforms, length: MemoryLayout<StarUniforms>.stride, index: 1)
+        encoder.drawPrimitives(type: .point, vertexStart: 0, vertexCount: starCount)
+
         encoder.setDepthStencilState(depthLessWrite)
         encoder.setRenderPipelineState(pipelines.moon)
         encoder.setVertexBuffer(sphereVertexBuffer, offset: 0, index: 0)
@@ -561,6 +567,12 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
             params: SIMD4<Float>(0, reveal, Float(height) / 900.0, 0),
             camera: SIMD4<Float>(0, 0, distance, skyAngleRadians)
         )
+        encoder.setDepthStencilState(depthAlways)
+        encoder.setRenderPipelineState(pipelines.stars)
+        encoder.setVertexBuffer(starBuffer, offset: 0, index: 0)
+        encoder.setVertexBytes(&starUniforms, length: MemoryLayout<StarUniforms>.stride, index: 1)
+        encoder.drawPrimitives(type: .point, vertexStart: 0, vertexCount: starCount)
+
         encoder.setDepthStencilState(depthLessWrite)
         encoder.setRenderPipelineState(pipelines.moon)
         encoder.setVertexBuffer(sphereVertexBuffer, offset: 0, index: 0)

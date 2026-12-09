@@ -166,8 +166,11 @@ def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
     # On CI iPads that can take tens of seconds, so warm up before capturing.
     warmup = os.environ.copy()
     warmup["SIMCTL_CHILD_MOON_START_PAGE"] = "observe"
-    simctl("launch", udid, BUNDLE_ID, env=warmup, check=False)
+    warmup_log = os.path.join(out_dir, "warmup-stdout.txt")
+    simctl("launch", "--stdout", warmup_log, udid, BUNDLE_ID, env=warmup, check=False)
     time.sleep(25)
+    if os.path.exists(warmup_log):
+        print(open(warmup_log).read(), flush=True)
     simctl("terminate", udid, BUNDLE_ID, check=False)
 
     for name, variables, wait in captures:

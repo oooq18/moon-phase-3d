@@ -111,17 +111,9 @@ vertex StarOut star_vertex(
     float3 color = star.color.xyz * uniforms.params.y * falloff;
     color *= mix(0.35, 1.0, extinction);
     color *= mix(float3(1.0, 0.85, 0.7), float3(1.0), extinction);
-    out.color = color;
-
-    float flicker = 1.0 + uniforms.params.w * star.twinkle
-        * sin(uniforms.params.x * (0.17 + star.phase * 0.11) + star.phase * 6.2831853);
-    out.flicker = flicker;
-    out.halo = star.halo;
-
-    float attenuation = clamp(pow(200.0 / distance, 0.5), 0.84, 2.2);
-    float layer = mix(1.12, 0.96, clamp(star.depth, 0.0, 1.0));
-    float size = star.size * attenuation * layer * flicker * uniforms.params.z;
-    out.pointSize = clamp(size, 1.0, 52.0);
+    out.color = float3(1.0, 0.0, 1.0); // DEBUG point pipeline probe
+    out.halo = 0.0;
+    out.pointSize = 24.0;
     return out;
 }
 
