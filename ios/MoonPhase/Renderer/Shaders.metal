@@ -97,6 +97,19 @@ vertex StarOut star_vertex(
     const device StarVertex *stars [[buffer(0)]],
     constant StarUniforms &uniforms [[buffer(1)]]
 ) {
+    StarOut out;
+    if (vertexID < 6) {
+        float2 c = vertexID == 0 || vertexID == 3 ? float2(-1.0, -1.0)
+            : vertexID == 1 ? float2(1.0, -1.0)
+            : vertexID == 2 || vertexID == 4 ? float2(1.0, 1.0)
+            : float2(-1.0, 1.0);
+        out.position = float4(c * 0.25, 0.0, 1.0);
+        out.uv = c;
+        out.color = float3(1.0, 0.0, 0.0);
+        out.halo = 0.0;
+        out.flicker = 1.0;
+        return out;
+    }
     uint starIndex = vertexID / 6;
     uint cornerIndex = vertexID % 6;
     StarVertex star = stars[starIndex];
@@ -117,7 +130,6 @@ vertex StarOut star_vertex(
     float2 corner = corners[cornerIndex];
     float3 world = center + right * corner.x * halfSize + up * corner.y * halfSize;
 
-    StarOut out;
     out.position = uniforms.viewProjection * float4(world, 1.0);
     out.uv = corner;
     out.color = star.color.xyz;
