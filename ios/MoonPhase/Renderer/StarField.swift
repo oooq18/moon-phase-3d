@@ -102,7 +102,7 @@ enum StarFieldBuilder {
             ))
         }
 #if DEBUG
-        print("StarFieldBuilder: \(vertices.count) stars")
+        NSLog("StarFieldBuilder: %d stars", vertices.count)
 #endif
         return vertices
     }
