@@ -103,7 +103,7 @@ vertex StarOut star_vertex(
             : vertexID == 1 ? float2(1.0, -1.0)
             : vertexID == 2 || vertexID == 4 ? float2(1.0, 1.0)
             : float2(-1.0, 1.0);
-        out.position = float4(c * 0.25, 0.0, 1.0);
+        out.position = float4(0.65 + c * 0.08, 0.65 + c * 0.08, 0.0, 1.0);
         out.uv = c;
         out.color = float3(1.0, 0.0, 0.0);
         out.halo = 0.0;
@@ -132,7 +132,7 @@ vertex StarOut star_vertex(
 
     out.position = uniforms.viewProjection * float4(world, 1.0);
     out.uv = corner;
-    out.color = star.color.xyz;
+    out.color = float3(1.0); // DEBUG bypass buffer colour
     out.halo = star.halo;
     out.flicker = 1.0 + star.twinkle * sin(uniforms.params.x * 1.7 + star.phase);
     return out;
