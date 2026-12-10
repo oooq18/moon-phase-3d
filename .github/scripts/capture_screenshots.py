@@ -163,7 +163,8 @@ def collect_poster(udid: str, label: str, out_dir: str, suffix: str) -> None:
 def capture(udid: str, label: str, app: str, out_dir: str, captures, only=None) -> None:
     only = only or set()
     boot(udid)
-    simctl("install", udid, app)
+    time.sleep(10)
+    simctl("install", udid, app, timeout=240)
     simctl("status_bar", udid, "override",
            "--time", "9:41",
            "--dataNetwork", "wifi",
