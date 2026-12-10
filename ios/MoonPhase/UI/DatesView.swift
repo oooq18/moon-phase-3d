@@ -211,7 +211,10 @@ struct PersonDatePill: View {
             }
             .padding(.horizontal, 11)
             .frame(height: 32)
-            .moonGlass(in: Capsule())
+            .background(.ultraThinMaterial, in: Capsule())
+            .overlay {
+                Capsule().stroke(Color.white.opacity(0.14), lineWidth: 0.6)
+            }
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
