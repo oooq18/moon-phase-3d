@@ -145,7 +145,8 @@ struct DateCapsule: View {
             }
         }
         .padding(3)
-        .moonGlass(in: Capsule(), interactive: false)
+        .background(.ultraThinMaterial, in: Capsule())
+        .overlay { Capsule().stroke(Color.white.opacity(0.12), lineWidth: 0.6) }
         .animation(.easeInOut(duration: 0.3), value: store.showToday)
         .animation(.easeInOut(duration: 0.3), value: Shanghai.iso(store.focusPerson.date))
     }

@@ -4,8 +4,8 @@ import UIKit
 enum MoonTheme {
     static let ink = Color(red: 0.965, green: 0.953, blue: 0.925)
     static let inkSecondary = Color(red: 0.94, green: 0.925, blue: 0.9).opacity(0.68)
-    static let muted = Color(red: 0.94, green: 0.925, blue: 0.9).opacity(0.46)
-    static let faint = Color(red: 0.94, green: 0.925, blue: 0.9).opacity(0.28)
+    static let muted = Color(red: 0.94, green: 0.925, blue: 0.9).opacity(0.56)
+    static let faint = Color(red: 0.94, green: 0.925, blue: 0.9).opacity(0.38)
     static let hairline = Color(red: 0.94, green: 0.925, blue: 0.9).opacity(0.16)
     static let hover = Color.white.opacity(0.08)
 
