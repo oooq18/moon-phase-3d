@@ -202,16 +202,16 @@ struct PersonDatePill: View {
         } label: {
             HStack(spacing: 5) {
                 Image(systemName: "calendar")
-                    .font(.system(size: 9, weight: .regular))
-                    .foregroundStyle(MoonTheme.faint)
-                Text(Shanghai.iso(store.people[index].date))
-                    .font(MoonTheme.mono(wide ? 12.5 : 11.5))
-                    .tracking(0.4)
+                    .font(.system(size: 10, weight: .regular))
                     .foregroundStyle(MoonTheme.inkSecondary)
+                Text(Shanghai.iso(store.people[index].date))
+                    .font(MoonTheme.mono(wide ? 13 : 12))
+                    .tracking(0.4)
+                    .foregroundStyle(MoonTheme.ink)
             }
-            .padding(.horizontal, 10)
+            .padding(.horizontal, 11)
             .frame(height: 32)
-            .background(Capsule().fill(Color.white.opacity(0.06)))
+            .moonGlass(in: Capsule())
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
