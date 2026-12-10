@@ -160,7 +160,8 @@ def collect_poster(udid: str, label: str, out_dir: str, suffix: str) -> None:
     print(f"saved {destination} ({os.path.getsize(destination) // 1024} KB)", flush=True)
 
 
-def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
+def capture(udid: str, label: str, app: str, out_dir: str, captures, only=None) -> None:
+    only = only or set()
     boot(udid)
     simctl("install", udid, app)
     simctl("status_bar", udid, "override",
@@ -265,12 +266,12 @@ def main() -> None:
         devices.append(phone)
         phone_captures = [item for item in CAPTURES if not only or item[0] in only]
         if phone_captures:
-            capture(phone, "iphone", args.app, args.out, phone_captures)
+            capture(phone, "iphone", args.app, args.out, phone_captures, only=only)
 
         if not only:
             ipad = create_device("MoonPhase iPad", ipad_type, runtime)
             devices.append(ipad)
-            capture(ipad, "ipad", args.app, args.out, CAPTURES[:2] + CAPTURES[3:4])
+            capture(ipad, "ipad", args.app, args.out, CAPTURES[:2] + CAPTURES[3:4], only=only)
     finally:
         for udid in devices:
             simctl("delete", udid, check=False)
