@@ -197,7 +197,22 @@ def capture(udid: str, label: str, app: str, out_dir: str, captures) -> None:
         if name.startswith("share"):
             collect_poster(udid, label, out_dir, "dual" if "dual" in name else "single")
 
-    # One extra phone capture with the system Reduce Transparency switch on.
+    # The real system switch: set it through simctl, relaunch, and let the
+    # app's @Environment(\.accessibilityReduceTransparency) drive the fallback.
+    if label == "iphone" and not only:
+        set_reduce_transparency(udid, True)
+        terminate(udid)
+        environment = os.environ.copy()
+        environment["SIMCTL_CHILD_MOON_START_PAGE"] = "dates"
+        environment["SIMCTL_CHILD_MOON_START_DATE"] = FULL_MOON
+        simctl("launch", "--terminate-running-process", udid, BUNDLE_ID, env=environment, check=False)
+        time.sleep(9)
+        path = os.path.join(out_dir, "iphone-dates-reduce-system.png")
+        simctl("io", udid, "screenshot", path)
+        print(f"saved {path}", flush=True)
+        set_reduce_transparency(udid, False)
+
+    # One extra phone capture with the DEBUG launch switch on.
     # This proves the custom cards and the native tab bar both fall back to
     # solid surfaces instead of keeping a fake glass look.
     if label == "iphone" and (not captures or any(item[0] == "dates" for item in captures)):

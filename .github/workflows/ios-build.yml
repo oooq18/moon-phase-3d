@@ -88,12 +88,11 @@ jobs:
 
       - name: Capture simulator screenshots
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         run: |
           python3 .github/scripts/capture_screenshots.py \
             --app "$RUNNER_TEMP/DerivedData/Build/Products/Debug-iphonesimulator/MoonPhase.app" \
-            --out screenshots \
-            --only observe
+            --out screenshots
 
       - name: Show crash reports
         if: always()
