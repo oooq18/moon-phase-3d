@@ -25,7 +25,6 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
     private let colorTexture: MTLTexture
     private let bumpTexture: MTLTexture
     private let skyTexture: MTLTexture
-    private let starSkyTexture: MTLTexture
     private let moonSampler: MTLSamplerState
     private let sphereVertexBuffer: MTLBuffer
     private let sphereIndexBuffer: MTLBuffer
@@ -95,7 +94,6 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
         self.colorTexture = resources.colorTexture
         self.bumpTexture = resources.bumpTexture
         self.skyTexture = resources.skyTexture
-        self.starSkyTexture = resources.starSkyTexture
         self.moonSampler = resources.sampler
         self.sphereVertexBuffer = resources.vertexBuffer
         self.sphereIndexBuffer = resources.indexBuffer
@@ -142,7 +140,6 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
         self.colorTexture = resources.colorTexture
         self.bumpTexture = resources.bumpTexture
         self.skyTexture = resources.skyTexture
-        self.starSkyTexture = resources.starSkyTexture
         self.moonSampler = resources.sampler
         self.sphereVertexBuffer = resources.vertexBuffer
         self.sphereIndexBuffer = resources.indexBuffer
@@ -260,7 +257,6 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
         encoder.setFragmentBytes(&skyUniforms, length: MemoryLayout<SkyUniforms>.stride, index: 0)
         encoder.setFragmentBytes(&viewport, length: MemoryLayout<SIMD2<Float>>.stride, index: 1)
         encoder.setFragmentTexture(skyTexture, index: 0)
-        encoder.setFragmentTexture(starSkyTexture, index: 1)
         encoder.setFragmentSamplerState(moonSampler, index: 0)
         encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
 
@@ -556,7 +552,6 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
         encoder.setFragmentBytes(&skyUniforms, length: MemoryLayout<SkyUniforms>.stride, index: 0)
         encoder.setFragmentBytes(&viewport, length: MemoryLayout<SIMD2<Float>>.stride, index: 1)
         encoder.setFragmentTexture(skyTexture, index: 0)
-        encoder.setFragmentTexture(starSkyTexture, index: 1)
         encoder.setFragmentSamplerState(moonSampler, index: 0)
         encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
 
@@ -654,7 +649,6 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
         var colorTexture: MTLTexture
         var bumpTexture: MTLTexture
         var skyTexture: MTLTexture
-        var starSkyTexture: MTLTexture
         var sampler: MTLSamplerState
         var vertexBuffer: MTLBuffer
         var indexBuffer: MTLBuffer
@@ -685,13 +679,6 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
             extension: "jpg",
             srgb: true
         )
-        let starSkyTexture = loadTexture(
-            device: device,
-            name: "star_map_4k",
-            extension: "png",
-            srgb: true
-        )
-
         let samplerDescriptor = MTLSamplerDescriptor()
         samplerDescriptor.minFilter = .linear
         samplerDescriptor.magFilter = .linear
@@ -724,7 +711,6 @@ final class MoonRenderer: NSObject, MTKViewDelegate {
             colorTexture: colorTexture,
             bumpTexture: bumpTexture,
             skyTexture: skyTexture,
-            starSkyTexture: starSkyTexture,
             sampler: sampler,
             vertexBuffer: vertexBuffer,
             indexBuffer: indexBuffer,

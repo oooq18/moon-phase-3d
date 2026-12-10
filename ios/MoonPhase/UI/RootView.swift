@@ -50,16 +50,6 @@ struct RootView: View {
             .tint(MoonTheme.ink)
         }
         .background(Color.black)
-        #if DEBUG
-        .overlay(alignment: .bottomLeading) {
-            Text(StarFieldBuilder.debugSummary)
-                .font(.system(size: 11, weight: .regular, design: .monospaced))
-                .foregroundStyle(.green)
-                .padding(.leading, 16)
-                .padding(.bottom, 92)
-                .allowsHitTesting(false)
-        }
-        #endif
         .preferredColorScheme(.dark)
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {

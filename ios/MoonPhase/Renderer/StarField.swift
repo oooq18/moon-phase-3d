@@ -16,7 +16,6 @@ struct StarVertex {
 /// a small buffer, but dense enough that the sky reads as a real star field
 /// rather than a handful of dots.
 enum StarFieldBuilder {
-    static var debugSummary = "stars ?"
     private static let starRadius: Double = 380
 
     static func make() -> [StarVertex] {
@@ -74,7 +73,7 @@ enum StarFieldBuilder {
             let gain = min(2.4, 0.10 + 0.30 * pow(flux, 0.32))
             let tint = starTint(colorIndex)
             let brightness = clamp((6.5 - magnitude) / 8.0, 0, 1)
-            let size = 1.1 + 5.4 * pow(brightness, 2.0)
+            let size = 1.5 + 5.4 * pow(brightness, 2.0)
             let halo = magnitude < 1.8
                 ? clamp(pow((1.8 - magnitude) / 3.4, 2), 0, 1)
                 : 0
@@ -102,10 +101,6 @@ enum StarFieldBuilder {
                 depth: 1
             ))
         }
-#if DEBUG
-        NSLog("StarFieldBuilder: %d stars", vertices.count)
-        debugSummary = "stars \(vertices.count) stride \(MemoryLayout<StarVertex>.stride)"
-#endif
         return vertices
     }
 

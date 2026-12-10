@@ -32,7 +32,6 @@ fragment float4 sky_fragment(
     constant SkyUniforms &uniforms [[buffer(0)]],
     constant float2 &viewport [[buffer(1)]],
     texture2d<float> skyMap [[texture(0)]],
-    texture2d<float> starMap [[texture(1)]],
     sampler skySampler [[sampler(0)]]
 ) {
     float2 uv = in.position.xy / viewport;
@@ -149,7 +148,7 @@ fragment float4 star_fragment(
     float veil = exp(-r * r * 1.2) * 0.22 * smoothstep(0.35, 1.0, halo);
 
     float body = core + wing + veil;
-    float alpha = clamp(body * in.flicker * 2.4, 0.0, 1.0);
+    float alpha = clamp((max(core, 0.22) + wing + veil) * in.flicker * 2.4, 0.0, 1.0);
     if (alpha < 0.02) {
         discard_fragment();
     }
