@@ -29,6 +29,7 @@ struct DatesView: View {
             metrics
         }
         .padding(wide ? 20 : 16)
+        .frame(width: wide ? 500 : nil)
         .frame(maxWidth: 560, alignment: .leading)
         .moonGlass(in: RoundedRectangle(cornerRadius: 30, style: .continuous), interactive: false)
         .opacity(appeared ? 1 : 0)
@@ -131,7 +132,8 @@ struct DatesView: View {
             MetricItem(
                 label: "月龄",
                 value: info.map { LunarFormat.age($0.ageDays) } ?? "—",
-                unit: info == nil ? "" : "天"
+                unit: info == nil ? "" : "天",
+                wide: wide
             )
             Spacer(minLength: 8)
             dot
@@ -139,7 +141,8 @@ struct DatesView: View {
             MetricItem(
                 label: "亮面",
                 value: info.map { LunarFormat.illumination($0.illuminated) } ?? "—",
-                unit: info == nil ? "" : "%"
+                unit: info == nil ? "" : "%",
+                wide: wide
             )
             Spacer(minLength: 8)
             dot
@@ -147,7 +150,8 @@ struct DatesView: View {
             MetricItem(
                 label: "地月距离",
                 value: info.map { LunarFormat.distance($0.distanceKm) } ?? "—",
-                unit: info == nil ? "" : "km"
+                unit: info == nil ? "" : "km",
+                wide: wide
             )
         }
         .padding(.top, 3)
@@ -164,16 +168,17 @@ struct MetricItem: View {
     let label: String
     let value: String
     let unit: String
+    var wide = false
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 5) {
             Text(label)
-                .font(MoonTheme.mono(9.5))
+                .font(MoonTheme.mono(wide ? 11 : 9.5))
                 .tracking(1.4)
                 .foregroundStyle(MoonTheme.faint)
                 .lineLimit(1)
             Text(value)
-                .font(MoonTheme.mono(15))
+                .font(MoonTheme.mono(wide ? 16 : 15))
                 .foregroundStyle(MoonTheme.ink)
                 .monospacedDigit()
                 .contentTransition(.numericText())
@@ -181,7 +186,7 @@ struct MetricItem: View {
                 .minimumScaleFactor(0.6)
             if !unit.isEmpty {
                 Text(unit)
-                    .font(MoonTheme.sans(10))
+                    .font(MoonTheme.sans(wide ? 11 : 10))
                     .foregroundStyle(MoonTheme.muted)
             }
         }

@@ -71,7 +71,7 @@ struct RootView: View {
             Spacer(minLength: 0)
             pageContent(for: page)
                 .padding(.horizontal, wide ? 56 : 20)
-                .padding(.bottom, wide ? 16 : 6)
+                .padding(.bottom, wide ? 40 : 6)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.clear)
